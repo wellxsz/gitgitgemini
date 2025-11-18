@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatórios</title>
+    <link rel="stylesheet" href="gestao-alunos.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        .relatorios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 2rem;
+        }
+        .relatorio-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border: 1px solid #E0E0E0;
+            border-left: 5px solid #8ED6D7;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .relatorio-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+        .relatorio-card h3 {
+            font-size: 1.3rem;
+            margin: 0 0 10px;
+            color: #092F76;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .relatorio-card h3 i {
+            font-size: 1.5rem;
+        }
+        .relatorio-card p {
+            color: #6c757d;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        .btn-gerar {
+            background-color: #092F76;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .btn-gerar:hover {
+            background-color: #072763;
+        }
+        .filtros-container {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border: 1px solid #E0E0E0;
+        }
+        .filtros-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .filtro-item label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #092F76;
+        }
+        .filtro-item select, .filtro-item input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #E0E0E0;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-circle">PA</div>
+                <span>Colégio Paulo de Alcantara</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard-coordenacao.html" class="nav-item"><i class="ph-bold ph-house"></i> <span>Dashboard</span></a>
+                <a href="gestao-alunos-avancada.html" class="nav-item"><i class="ph-bold ph-student"></i> <span>Alunos</span></a>
+                <a href="gestao-professores.html" class="nav-item"><i class="ph-bold ph-chalkboard-teacher"></i> <span>Professores</span></a>
+                <a href="gestao-turmas.html" class="nav-item"><i class="ph-bold ph-book-open"></i> <span>Turmas</span></a>
+                <a href="relatorios.html" class="nav-item active"><i class="ph-bold ph-chart-line-up"></i> <span>Relatórios</span></a>
+                <a href="calendario.html" class="nav-item"><i class="ph-bold ph-calendar"></i> <span>Calendário</span></a>
+                <a href="comunicados.html" class="nav-item"><i class="ph-bold ph-chat-dots"></i> <span>Comunicados</span></a>
+                <a href="configuracoes.html" class="nav-item"><i class="ph-bold ph-gear"></i> <span>Configurações</span></a>
+                <a href="index.html" class="nav-item logout"><i class="ph-bold ph-sign-out"></i> <span>Logout</span></a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div class="page-title-section">
+                <h1>Relatórios</h1>
+                <p>Gere relatórios detalhados sobre o desempenho acadêmico</p>
+            </div>
+
+            <div class="filtros-container">
+                <h3>Filtros</h3>
+                <div class="filtros-grid">
+                    <div class="filtro-item">
+                        <label>Período</label>
+                        <select>
+                            <option>Selecione o período</option>
+                            <option>1º Bimestre</option>
+                            <option>2º Bimestre</option>
+                            <option>3º Bimestre</option>
+                            <option>4º Bimestre</option>
+                            <option>Ano Completo</option>
+                        </select>
+                    </div>
+                    <div class="filtro-item">
+                        <label>Turma</label>
+                        <select>
+                            <option>Todas as turmas</option>
+                            <option>1º Ano A</option>
+                            <option>2º Ano A</option>
+                            <option>3º Ano A</option>
+                            <option>3º Ano B</option>
+                        </select>
+                    </div>
+                    <div class="filtro-item">
+                        <label>Formato</label>
+                        <select>
+                            <option>PDF</option>
+                            <option>Excel</option>
+                            <option>CSV</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relatorios-grid">
+                <div class="relatorio-card">
+                    <h3><i class="ph ph-file-text"></i> Boletim Escolar</h3>
+                    <p>Relatório completo com notas e frequência dos alunos por disciplina.</p>
+                    <button class="btn-gerar">
+                        <i class="ph ph-download-simple"></i>
+                        Gerar Relatório
+                    </button>
+                </div>
+
+                <div class="relatorio-card">
+                    <h3><i class="ph ph-chart-bar"></i> Desempenho por Turma</h3>
+                    <p>Análise comparativa do desempenho acadêmico entre as turmas.</p>
+                    <button class="btn-gerar">
+                        <i class="ph ph-download-simple"></i>
+                        Gerar Relatório
+                    </button>
+                </div>
+
+                <div class="relatorio-card">
+                    <h3><i class="ph ph-user-list"></i> Frequência Geral</h3>
+                    <p>Relatório de frequência dos alunos por turma e disciplina.</p>
+                    <button class="btn-gerar">
+                        <i class="ph ph-download-simple"></i>
+                        Gerar Relatório
+                    </button>
+                </div>
+
+                <div class="relatorio-card">
+                    <h3><i class="ph ph-graduation-cap"></i> Aprovação e Reprovação</h3>
+                    <p>Estatísticas de aprovação, reprovação e recuperação.</p>
+                    <button class="btn-gerar">
+                        <i class="ph ph-download-simple"></i>
+                        Gerar Relatório
+                    </button>
+                </div>
+
+                <div class="relatorio-card">
+                    <h3><i class="ph ph-chalkboard-teacher"></i> Desempenho de Professores</h3>
+                    <p>Avaliação do desempenho dos professores por disciplina.</p>
+                    <button class="btn-gerar">
+                        <i class="ph ph-download-simple"></i>
+                        Gerar Relatório
+                    </button>
+                </div>
+
+                <div class="relatorio-card">
+                    <h3><i class="ph ph-clipboard-text"></i> Histórico Escolar</h3>
+                    <p>Histórico completo dos alunos para transferência ou arquivo.</p>
+                    <button class="btn-gerar">
+                        <i class="ph ph-download-simple"></i>
+                        Gerar Relatório
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="sistema.js"></script>
+</body>
+</html>

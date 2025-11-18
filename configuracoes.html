@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurações</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        .config-grid {
+            display: grid;
+            gap: 25px;
+        }
+        .config-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border: 1px solid #E0E0E0;
+        }
+        .config-section h2 {
+            font-size: 1.5rem;
+            color: #092F76;
+            margin: 0 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .config-item {
+            padding: 20px 0;
+            border-bottom: 1px solid #E0E0E0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .config-item:last-child {
+            border-bottom: none;
+        }
+        .config-info h3 {
+            margin: 0 0 5px;
+            font-size: 1.1rem;
+            color: #212529;
+        }
+        .config-info p {
+            margin: 0;
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+        .toggle-switch {
+            position: relative;
+            width: 60px;
+            height: 30px;
+        }
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 30px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        input:checked + .slider {
+            background-color: #092F76;
+        }
+        input:checked + .slider:before {
+            transform: translateX(30px);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #092F76;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #E0E0E0;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        .btn-salvar {
+            background-color: #092F76;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .btn-salvar:hover {
+            background-color: #072763;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-circle">PA</div>
+                <span>Colégio Paulo de Alcantara</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard-coordenacao.html" class="nav-item"><i class="ph-bold ph-house"></i> <span>Dashboard</span></a>
+                <a href="gestao-alunos-avancada.html" class="nav-item"><i class="ph-bold ph-student"></i> <span>Alunos</span></a>
+                <a href="gestao-professores.html" class="nav-item"><i class="ph-bold ph-chalkboard-teacher"></i> <span>Professores</span></a>
+                <a href="gestao-turmas.html" class="nav-item"><i class="ph-bold ph-book-open"></i> <span>Turmas</span></a>
+                <a href="relatorios.html" class="nav-item"><i class="ph-bold ph-chart-line-up"></i> <span>Relatórios</span></a>
+                <a href="calendario.html" class="nav-item"><i class="ph-bold ph-calendar"></i> <span>Calendário</span></a>
+                <a href="comunicados.html" class="nav-item"><i class="ph-bold ph-chat-dots"></i> <span>Comunicados</span></a>
+                <a href="configuracoes.html" class="nav-item active"><i class="ph-bold ph-gear"></i> <span>Configurações</span></a>
+                <a href="index.html" class="nav-item logout"><i class="ph-bold ph-sign-out"></i> <span>Logout</span></a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div class="page-title-section">
+                <h1>Configurações</h1>
+                <p>Personalize as configurações do sistema</p>
+            </div>
+
+            <div class="config-grid">
+                <div class="config-section">
+                    <h2><i class="ph ph-user-circle"></i> Perfil do Usuário</h2>
+                    <div class="form-group">
+                        <label>Nome Completo</label>
+                        <input type="text" value="Marina Rodrigues" placeholder="Seu nome completo">
+                    </div>
+                    <div class="form-group">
+                        <label>E-mail</label>
+                        <input type="email" value="marinarodrigues11@coor.edu.br" placeholder="Seu e-mail">
+                    </div>
+                    <div class="form-group">
+                        <label>Cargo</label>
+                        <select>
+                            <option>Coordenador(a)</option>
+                            <option>Professor(a)</option>
+                            <option>Secretaria</option>
+                            <option>Diretor(a)</option>
+                        </select>
+                    </div>
+                    <button class="btn-salvar">Salvar Alterações</button>
+                </div>
+
+                <div class="config-section">
+                    <h2><i class="ph ph-lock-key"></i> Segurança</h2>
+                    <div class="form-group">
+                        <label>Senha Atual</label>
+                        <input type="password" placeholder="Digite sua senha atual">
+                    </div>
+                    <div class="form-group">
+                        <label>Nova Senha</label>
+                        <input type="password" placeholder="Digite sua nova senha">
+                    </div>
+                    <div class="form-group">
+                        <label>Confirmar Nova Senha</label>
+                        <input type="password" placeholder="Confirme sua nova senha">
+                    </div>
+                    <button class="btn-salvar">Alterar Senha</button>
+                </div>
+
+                <div class="config-section">
+                    <h2><i class="ph ph-bell"></i> Notificações</h2>
+                    
+                    <div class="config-item">
+                        <div class="config-info">
+                            <h3>E-mail de Comunicados</h3>
+                            <p>Receba notificações por e-mail sobre novos comunicados</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="config-item">
+                        <div class="config-info">
+                            <h3>Alertas de Tarefas</h3>
+                            <p>Receba lembretes sobre tarefas pendentes</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="config-item">
+                        <div class="config-info">
+                            <h3>Notificações de Frequência</h3>
+                            <p>Alertas sobre faltas excessivas de alunos</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="config-item">
+                        <div class="config-info">
+                            <h3>Relatórios Semanais</h3>
+                            <p>Receba relatórios semanais de desempenho</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="config-section">
+                    <h2><i class="ph ph-paint-brush"></i> Aparência</h2>
+                    
+                    <div class="config-item">
+                        <div class="config-info">
+                            <h3>Modo Escuro</h3>
+                            <p>Ative o modo escuro para reduzir o cansaço visual</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Idioma do Sistema</label>
+                        <select>
+                            <option>Português (Brasil)</option>
+                            <option>English (US)</option>
+                            <option>Español</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="sistema.js"></script>
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - NEXUS</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inria+Sans:wght@400;700&family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #092f76 0%, #1a4d7a 50%, #8ed6d7 100%);
+            padding: 20px;
+        }
+        .login-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 450px;
+            padding: 50px 40px;
+        }
+        .login-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .login-logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #092f76, #1a4d7a);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2.5rem;
+            color: white;
+            font-weight: 700;
+        }
+        .login-header h1 {
+            font-size: 2rem;
+            color: #092f76;
+            margin: 0 0 10px;
+        }
+        .login-header p {
+            color: #6c757d;
+            margin: 0;
+        }
+        .form-group {
+            margin-bottom: 25px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #092f76;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #E0E0E0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: #092f76;
+            box-shadow: 0 0 0 3px rgba(9, 47, 118, 0.1);
+        }
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .checkbox-container input {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+        .checkbox-container label {
+            font-size: 0.9rem;
+            color: #495057;
+            cursor: pointer;
+        }
+        .forgot-password {
+            font-size: 0.9rem;
+            color: #092f76;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+        .btn-login {
+            width: 100%;
+            background: linear-gradient(135deg, #092f76, #1a4d7a);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(9, 47, 118, 0.3);
+        }
+        .divider {
+            text-align: center;
+            margin: 30px 0;
+            position: relative;
+        }
+        .divider::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 100%;
+            height: 1px;
+            background: #E0E0E0;
+        }
+        .divider span {
+            background: white;
+            padding: 0 15px;
+            position: relative;
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+        .user-types {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .user-type-btn {
+            padding: 15px;
+            border: 2px solid #E0E0E0;
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s;
+            font-weight: 600;
+            color: #495057;
+        }
+        .user-type-btn:hover {
+            border-color: #092f76;
+            background: #f8f9fa;
+            color: #092f76;
+        }
+        .footer-text {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+        .footer-text a {
+            color: #092f76;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .footer-text a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="login-logo">N</div>
+                <h1>Bem-vindo ao NEXUS</h1>
+                <p>Faça login para continuar</p>
+            </div>
+
+            <form>
+                <div class="form-group">
+                    <label>E-mail ou CPF</label>
+                    <input type="text" placeholder="Digite seu e-mail ou CPF" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Senha</label>
+                    <input type="password" placeholder="Digite sua senha" required>
+                </div>
+
+                <div class="form-options">
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="remember">
+                        <label for="remember">Lembrar-me</label>
+                    </div>
+                    <a href="#" class="forgot-password">Esqueceu a senha?</a>
+                </div>
+
+                <button type="submit" class="btn-login">Entrar</button>
+
+                <div class="divider">
+                    <span>ou acesse como</span>
+                </div>
+
+                <div class="user-types">
+                    <button type="button" class="user-type-btn">Aluno</button>
+                    <button type="button" class="user-type-btn">Professor</button>
+                    <button type="button" class="user-type-btn">Coordenação</button>
+                    <button type="button" class="user-type-btn">Secretaria</button>
+                </div>
+
+                <p class="footer-text">
+                    Não tem uma conta? <a href="#">Entre em contato</a>
+                </p>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Added sistema.js for login functionality -->
+    <script src="sistema.js"></script>
+</body>
+</html>

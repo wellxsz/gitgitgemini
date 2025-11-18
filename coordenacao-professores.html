@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão de Professores - Coordenação</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-circle">PA</div>
+                <span>Colégio Paulo de Alcantara</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard-coordenacao.html" class="nav-item"><i class="ph-bold ph-house"></i> <span>Dashboard</span></a>
+                <a href="coordenacao-alunos.html" class="nav-item"><i class="ph-bold ph-student"></i> <span>Alunos</span></a>
+                <a href="coordenacao-professores.html" class="nav-item active"><i class="ph-bold ph-chalkboard-teacher"></i> <span>Professores</span></a>
+                <a href="coordenacao-turmas.html" class="nav-item"><i class="ph-bold ph-book-open"></i> <span>Turmas</span></a>
+                <a href="coordenacao-validacao.html" class="nav-item"><i class="ph-bold ph-check-square"></i> <span>Validação</span></a>
+                <a href="coordenacao-relatorios.html" class="nav-item"><i class="ph-bold ph-chart-line-up"></i> <span>Relatórios</span></a>
+                <a href="coordenacao-calendario.html" class="nav-item"><i class="ph-bold ph-calendar"></i> <span>Calendário</span></a>
+                <a href="coordenacao-comunicados.html" class="nav-item"><i class="ph-bold ph-chat-dots"></i> <span>Comunicados</span></a>
+                <a href="configuracoes.html" class="nav-item"><i class="ph-bold ph-gear"></i> <span>Configurações</span></a>
+                <a href="login.html" class="nav-item logout"><i class="ph-bold ph-sign-out"></i> <span>Logout</span></a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="main-header">
+                <div class="welcome-message">
+                    <h1>Gestão de Professores</h1>
+                    <p class="subtitle">Acompanhamento e suporte docente</p>
+                </div>
+                <div class="user-profile">
+                    <i class="ph ph-bell"></i>
+                    <div class="user-info">
+                        <strong>Marina Rodrigues</strong>
+                        <span>marinarodrigues11@coor.edu.br</span>
+                    </div>
+                    <div class="user-avatar">MR</div>
+                </div>
+            </header>
+
+            <div class="page-content">
+                <div class="filters-bar">
+                    <div class="filter-group">
+                        <input type="text" placeholder="Buscar professor..." class="filter-input" id="searchProfessor">
+                    </div>
+                    <div class="filter-group">
+                        <select class="filter-select">
+                            <option>Todas as Disciplinas</option>
+                            <option>Matemática</option>
+                            <option>Português</option>
+                            <option>Ciências</option>
+                            <option>História</option>
+                            <option>Geografia</option>
+                        </select>
+                    </div>
+                    <button class="btn-primary">
+                        <i class="ph ph-download"></i> Exportar Relatório
+                    </button>
+                </div>
+
+                <div class="summary-cards">
+                    <div class="summary-card">
+                        <i class="ph ph-chalkboard-teacher"></i>
+                        <div>
+                            <span class="label">Total de Professores</span>
+                            <span class="value">48</span>
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <i class="ph ph-check-circle"></i>
+                        <div>
+                            <span class="label">Diários em Dia</span>
+                            <span class="value">42</span>
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <i class="ph ph-clock-countdown"></i>
+                        <div>
+                            <span class="label">Pendências</span>
+                            <span class="value">6</span>
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <i class="ph ph-star"></i>
+                        <div>
+                            <span class="label">Avaliação Média</span>
+                            <span class="value">4.6/5</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="widget">
+                    <h2><i class="ph ph-users-three"></i> Lista de Professores</h2>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Nome</th>
+                                    <th>Disciplina</th>
+                                    <th>Turmas</th>
+                                    <th>Carga Horária</th>
+                                    <th>Diário</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Prof. Carlos Silva</strong></td>
+                                    <td>Matemática</td>
+                                    <td>5 turmas</td>
+                                    <td>40h/sem</td>
+                                    <td><span class="status aprovado">Em Dia</span></td>
+                                    <td>
+                                        <button class="btn-primary btn-sm">
+                                            <i class="ph ph-eye"></i>
+                                        </button>
+                                        <button class="btn-secondary btn-sm">
+                                            <i class="ph ph-envelope"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Profa. Maria Santos</strong></td>
+                                    <td>Português</td>
+                                    <td>6 turmas</td>
+                                    <td>44h/sem</td>
+                                    <td><span class="status aprovado">Em Dia</span></td>
+                                    <td>
+                                        <button class="btn-primary btn-sm">
+                                            <i class="ph ph-eye"></i>
+                                        </button>
+                                        <button class="btn-secondary btn-sm">
+                                            <i class="ph ph-envelope"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Prof. João Pedro</strong></td>
+                                    <td>Biologia</td>
+                                    <td>4 turmas</td>
+                                    <td>32h/sem</td>
+                                    <td><span class="status recuperacao">Atrasado</span></td>
+                                    <td>
+                                        <button class="btn-primary btn-sm">
+                                            <i class="ph ph-eye"></i>
+                                        </button>
+                                        <button class="btn-secondary btn-sm">
+                                            <i class="ph ph-envelope"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Profa. Ana Costa</strong></td>
+                                    <td>Química</td>
+                                    <td>3 turmas</td>
+                                    <td>30h/sem</td>
+                                    <td><span class="status aprovado">Em Dia</span></td>
+                                    <td>
+                                        <button class="btn-primary btn-sm">
+                                            <i class="ph ph-eye"></i>
+                                        </button>
+                                        <button class="btn-secondary btn-sm">
+                                            <i class="ph ph-envelope"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="widget">
+                    <h2><i class="ph ph-warning-circle"></i> Pendências Docentes</h2>
+                    <div class="attention-list">
+                        <div class="attention-card">
+                            <div class="attention-header">
+                                <strong>Prof. João Pedro - Biologia</strong>
+                                <span class="badge-warning">Atenção</span>
+                            </div>
+                            <p><i class="ph ph-file-text"></i> Diário de classe pendente - 3º Ano A</p>
+                            <p><i class="ph ph-clock"></i> Lançamento de notas atrasado</p>
+                            <button class="btn-primary btn-sm">Enviar Lembrete</button>
+                        </div>
+                        <div class="attention-card">
+                            <div class="attention-header">
+                                <strong>Profa. Laura Mendes - História</strong>
+                                <span class="badge-warning">Atenção</span>
+                            </div>
+                            <p><i class="ph ph-calendar-x"></i> Faltou aos últimos 2 conselhos de classe</p>
+                            <button class="btn-primary btn-sm">Agendar Reunião</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="sistema.js"></script>
+    <script>
+        document.getElementById('searchProfessor')?.addEventListener('input', function(e) {
+            const search = e.target.value.toLowerCase();
+            document.querySelectorAll('.data-table tbody tr').forEach(row => {
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(search) ? '' : 'none';
+            });
+        });
+    </script>
+</body>
+</html>

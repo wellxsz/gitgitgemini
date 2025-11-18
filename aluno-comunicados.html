@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comunicados - Aluno</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inria+Sans:wght@400;700&family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-circle">PA</div>
+                <span>Colégio Paulo de Alcantara</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard_aluno.html" class="nav-item"><i class="ph-bold ph-house"></i> Visão Geral</a>
+                <a href="aluno-boletim.html" class="nav-item"><i class="ph-bold ph-file-text"></i> Boletim Escolar</a>
+                <a href="aluno-horarios.html" class="nav-item"><i class="ph-bold ph-clock"></i> Horários</a>
+                <a href="calendario.html" class="nav-item"><i class="ph-bold ph-calendar"></i> Calendário</a>
+                <a href="aluno-comunicados.html" class="nav-item active"><i class="ph-bold ph-megaphone"></i> Comunicados</a>
+                <a href="configuracoes.html" class="nav-item"><i class="ph-bold ph-gear"></i> Configuração</a>
+                <a href="login.html" class="nav-item logout"><i class="ph-bold ph-sign-out"></i> Logout</a>
+            </nav>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <header class="main-header">
+                <div class="welcome-message">
+                    <h1>Comunicados</h1>
+                    <p class="subtitle">Avisos importantes da escola</p>
+                </div>
+                <div class="user-profile">
+                    <i class="ph ph-bell"></i>
+                    <div class="user-info">
+                        <strong>Pedro Moreira</strong>
+                        <span>pedromoreira17@aluno.edu.br</span>
+                    </div>
+                    <div class="user-avatar">PM</div>
+                </div>
+            </header>
+
+            <div class="page-content">
+                <!-- Filtros -->
+                <div class="filters-bar">
+                    <div class="filter-group">
+                        <input type="text" placeholder="Buscar comunicados..." class="filter-input" id="searchComunicados">
+                    </div>
+                    <div class="filter-group">
+                        <select class="filter-select">
+                            <option>Todos</option>
+                            <option>Não Lidos</option>
+                            <option>Lidos</option>
+                            <option>Importantes</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Lista de Comunicados -->
+                <div class="comunicados-list">
+                    <div class="comunicado-card unread">
+                        <div class="comunicado-header">
+                            <div class="comunicado-title">
+                                <i class="ph-fill ph-warning-circle" style="color: #ff6b6b;"></i>
+                                <h3>Prova de Recuperação - Química</h3>
+                                <span class="badge importante">Importante</span>
+                            </div>
+                            <span class="comunicado-date">18/11/2025</span>
+                        </div>
+                        <div class="comunicado-body">
+                            <p>Informamos que a prova de recuperação de Química será realizada no dia 25/11/2025, às 14:00h, na sala 102. Conteúdo: Capítulos 1 a 5 do livro didático. Comparecer com material de estudo.</p>
+                        </div>
+                        <div class="comunicado-footer">
+                            <span class="remetente"><i class="ph ph-user"></i> Profa. Ana Costa - Química</span>
+                            <button class="btn-secondary btn-sm" onclick="marcarComoLido(this)">Marcar como lido</button>
+                        </div>
+                    </div>
+
+                    <div class="comunicado-card unread">
+                        <div class="comunicado-header">
+                            <div class="comunicado-title">
+                                <i class="ph-fill ph-info" style="color: #0066FF;"></i>
+                                <h3>Reunião de Pais e Mestres</h3>
+                            </div>
+                            <span class="comunicado-date">17/11/2025</span>
+                        </div>
+                        <div class="comunicado-body">
+                            <p>A reunião de pais e mestres do 2º bimestre será realizada no dia 30/11/2025, das 18:00h às 21:00h. Os pais devem agendar horário com os professores através da secretaria. Contamos com a presença de todos!</p>
+                        </div>
+                        <div class="comunicado-footer">
+                            <span class="remetente"><i class="ph ph-user"></i> Coordenação Pedagógica</span>
+                            <button class="btn-secondary btn-sm" onclick="marcarComoLido(this)">Marcar como lido</button>
+                        </div>
+                    </div>
+
+                    <div class="comunicado-card">
+                        <div class="comunicado-header">
+                            <div class="comunicado-title">
+                                <i class="ph-fill ph-calendar-check" style="color: #00cc66;"></i>
+                                <h3>Feira de Ciências 2025</h3>
+                            </div>
+                            <span class="comunicado-date">15/11/2025</span>
+                        </div>
+                        <div class="comunicado-body">
+                            <p>Estão abertas as inscrições para a Feira de Ciências 2025! Os projetos devem ser enviados até o dia 10/12/2025. Categorias: Biologia, Física, Química e Tecnologia. Prêmios para os 3 melhores projetos de cada categoria.</p>
+                        </div>
+                        <div class="comunicado-footer">
+                            <span class="remetente"><i class="ph ph-user"></i> Prof. João Pedro - Coordenador de Ciências</span>
+                            <span class="read-status"><i class="ph-fill ph-check-circle"></i> Lido</span>
+                        </div>
+                    </div>
+
+                    <div class="comunicado-card">
+                        <div class="comunicado-header">
+                            <div class="comunicado-title">
+                                <i class="ph-fill ph-book-open" style="color: #9c27b0;"></i>
+                                <h3>Material Didático Disponível</h3>
+                            </div>
+                            <span class="comunicado-date">14/11/2025</span>
+                        </div>
+                        <div class="comunicado-body">
+                            <p>O material didático da disciplina de Matemática (Lista de Exercícios 03) está disponível para download na plataforma. Recomenda-se a resolução completa para a próxima aula.</p>
+                        </div>
+                        <div class="comunicado-footer">
+                            <span class="remetente"><i class="ph ph-user"></i> Prof. Carlos Silva - Matemática</span>
+                            <span class="read-status"><i class="ph-fill ph-check-circle"></i> Lido</span>
+                        </div>
+                    </div>
+
+                    <div class="comunicado-card">
+                        <div class="comunicado-header">
+                            <div class="comunicado-title">
+                                <i class="ph-fill ph-football" style="color: #ff9800;"></i>
+                                <h3>Jogos Interclasse - Inscrições Abertas</h3>
+                            </div>
+                            <span class="comunicado-date">12/11/2025</span>
+                        </div>
+                        <div class="comunicado-body">
+                            <p>Estão abertas as inscrições para os Jogos Interclasse 2025! Modalidades: Futebol, Vôlei, Basquete e Queimada. Inscrições até 20/11. Jogos começam em 01/12. Participe!</p>
+                        </div>
+                        <div class="comunicado-footer">
+                            <span class="remetente"><i class="ph ph-user"></i> Prof. Ricardo Souza - Educação Física</span>
+                            <span class="read-status"><i class="ph-fill ph-check-circle"></i> Lido</span>
+                        </div>
+                    </div>
+
+                    <div class="comunicado-card">
+                        <div class="comunicado-header">
+                            <div class="comunicado-title">
+                                <i class="ph-fill ph-warning" style="color: #ff6b6b;"></i>
+                                <h3>Alteração de Horário</h3>
+                                <span class="badge importante">Importante</span>
+                            </div>
+                            <span class="comunicado-date">10/11/2025</span>
+                        </div>
+                        <div class="comunicado-body">
+                            <p>Informamos que na próxima sexta-feira (22/11), a aula de História será antecipada para o primeiro horário devido a compromisso do professor. A aula de Matemática passará para o horário normal de História.</p>
+                        </div>
+                        <div class="comunicado-footer">
+                            <span class="remetente"><i class="ph ph-user"></i> Coordenação</span>
+                            <span class="read-status"><i class="ph-fill ph-check-circle"></i> Lido</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="sistema.js"></script>
+    <script>
+        function marcarComoLido(btn) {
+            const card = btn.closest('.comunicado-card');
+            card.classList.remove('unread');
+            btn.parentElement.innerHTML = '<span class="read-status"><i class="ph-fill ph-check-circle"></i> Lido</span>';
+        }
+
+        // Busca de comunicados
+        document.getElementById('searchComunicados')?.addEventListener('input', function(e) {
+            const search = e.target.value.toLowerCase();
+            document.querySelectorAll('.comunicado-card').forEach(card => {
+                const title = card.querySelector('h3').textContent.toLowerCase();
+                const body = card.querySelector('.comunicado-body').textContent.toLowerCase();
+                card.style.display = (title.includes(search) || body.includes(search)) ? 'block' : 'none';
+            });
+        });
+    </script>
+</body>
+</html>

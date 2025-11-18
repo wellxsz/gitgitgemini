@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão de Alunos - Coordenação</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-circle">PA</div>
+                <span>Colégio Paulo de Alcantara</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard-coordenacao.html" class="nav-item"><i class="ph-bold ph-house"></i> <span>Dashboard</span></a>
+                <a href="coordenacao-alunos.html" class="nav-item active"><i class="ph-bold ph-student"></i> <span>Alunos</span></a>
+                <a href="coordenacao-professores.html" class="nav-item"><i class="ph-bold ph-chalkboard-teacher"></i> <span>Professores</span></a>
+                <a href="coordenacao-turmas.html" class="nav-item"><i class="ph-bold ph-book-open"></i> <span>Turmas</span></a>
+                <a href="coordenacao-validacao.html" class="nav-item"><i class="ph-bold ph-check-square"></i> <span>Validação</span></a>
+                <a href="coordenacao-relatorios.html" class="nav-item"><i class="ph-bold ph-chart-line-up"></i> <span>Relatórios</span></a>
+                <a href="coordenacao-calendario.html" class="nav-item"><i class="ph-bold ph-calendar"></i> <span>Calendário</span></a>
+                <a href="coordenacao-comunicados.html" class="nav-item"><i class="ph-bold ph-chat-dots"></i> <span>Comunicados</span></a>
+                <a href="configuracoes.html" class="nav-item"><i class="ph-bold ph-gear"></i> <span>Configurações</span></a>
+                <a href="login.html" class="nav-item logout"><i class="ph-bold ph-sign-out"></i> <span>Logout</span></a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="main-header">
+                <div class="welcome-message">
+                    <h1>Gestão de Alunos</h1>
+                    <p class="subtitle">Acompanhamento pedagógico e disciplinar</p>
+                </div>
+                <div class="user-profile">
+                    <i class="ph ph-bell"></i>
+                    <div class="user-info">
+                        <strong>Marina Rodrigues</strong>
+                        <span>marinarodrigues11@coor.edu.br</span>
+                    </div>
+                    <div class="user-avatar">MR</div>
+                </div>
+            </header>
+
+            <div class="page-content">
+                <div class="filters-bar">
+                    <div class="filter-group">
+                        <input type="text" placeholder="Buscar aluno..." class="filter-input" id="searchAluno">
+                    </div>
+                    <div class="filter-group">
+                        <select class="filter-select" id="filterTurma">
+                            <option>Todas as Turmas</option>
+                            <option>1º Ano A</option>
+                            <option>2º Ano B</option>
+                            <option>3º Ano C</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <select class="filter-select">
+                            <option>Todos os Status</option>
+                            <option>Regular</option>
+                            <option>Em Recuperação</option>
+                            <option>Atenção</option>
+                        </select>
+                    </div>
+                    <button class="btn-primary" onclick="exportarRelatorio()">
+                        <i class="ph ph-download"></i> Exportar
+                    </button>
+                </div>
+
+                <div class="summary-cards">
+                    <div class="summary-card">
+                        <i class="ph ph-users-three"></i>
+                        <div>
+                            <span class="label">Total de Alunos</span>
+                            <span class="value">1,284</span>
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <i class="ph ph-trend-up"></i>
+                        <div>
+                            <span class="label">Média Geral</span>
+                            <span class="value">7.8</span>
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <i class="ph ph-warning-circle"></i>
+                        <div>
+                            <span class="label">Em Recuperação</span>
+                            <span class="value">142</span>
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <i class="ph ph-calendar-check"></i>
+                        <div>
+                            <span class="label">Frequência Média</span>
+                            <span class="value">92%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="widget">
+                    <h2><i class="ph ph-users"></i> Lista de Alunos</h2>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Matrícula</th>
+                                    <th>Nome</th>
+                                    <th>Turma</th>
+                                    <th>Média</th>
+                                    <th>Frequência</th>
+                                    <th>Status</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>20230301</td>
+                                    <td><strong>Ana Carolina Silva</strong></td>
+                                    <td>3º Ano A</td>
+                                    <td>8.5</td>
+                                    <td>95%</td>
+                                    <td><span class="status aprovado">Regular</span></td>
+                                    <td>
+                                        <button class="btn-primary btn-sm" onclick="verDetalhesAluno('20230301')">
+                                            <i class="ph ph-eye"></i>
+                                        </button>
+                                        <button class="btn-secondary btn-sm" onclick="abrirHistorico('20230301')">
+                                            <i class="ph ph-clock-clockwise"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>20230302</td>
+                                    <td><strong>Bruno Santos Costa</strong></td>
+                                    <td>3º Ano A</td>
+                                    <td>7.2</td>
+                                    <td>88%</td>
+                                    <td><span class="status aprovado">Regular</span></td>
+                                    <td>
+                                        <button class="btn-primary btn-sm" onclick="verDetalhesAluno('20230302')">
+                                            <i class="ph ph-eye"></i>
+                                        </button>
+                                        <button class="btn-secondary btn-sm" onclick="abrirHistorico('20230302')">
+                                            <i class="ph ph-clock-clockwise"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>20230303</td>
+                                    <td><strong>Carlos Eduardo Lima</strong></td>
+                                    <td>2º Ano B</td>
+                                    <td>5.8</td>
+                                    <td>78%</td>
+                                    <td><span class="status recuperacao">Em Recuperação</span></td>
+                                    <td>
+                                        <button class="btn-primary btn-sm" onclick="verDetalhesAluno('20230303')">
+                                            <i class="ph ph-eye"></i>
+                                        </button>
+                                        <button class="btn-secondary btn-sm" onclick="abrirHistorico('20230303')">
+                                            <i class="ph ph-clock-clockwise"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>20230304</td>
+                                    <td><strong>Diana Ferreira Souza</strong></td>
+                                    <td>1º Ano C</td>
+                                    <td>9.2</td>
+                                    <td>98%</td>
+                                    <td><span class="status aprovado">Regular</span></td>
+                                    <td>
+                                        <button class="btn-primary btn-sm" onclick="verDetalhesAluno('20230304')">
+                                            <i class="ph ph-eye"></i>
+                                        </button>
+                                        <button class="btn-secondary btn-sm" onclick="abrirHistorico('20230304')">
+                                            <i class="ph ph-clock-clockwise"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="widget">
+                    <h2><i class="ph ph-warning"></i> Alunos que Precisam de Atenção</h2>
+                    <div class="attention-list">
+                        <div class="attention-card">
+                            <div class="attention-header">
+                                <strong>Carlos Eduardo Lima</strong>
+                                <span class="badge-danger">Urgente</span>
+                            </div>
+                            <p><i class="ph ph-chart-line-down"></i> Média abaixo de 6.0 em 3 disciplinas</p>
+                            <p><i class="ph ph-calendar-x"></i> Frequência de 78% - Abaixo do mínimo</p>
+                            <button class="btn-primary btn-sm">Agendar Reunião</button>
+                        </div>
+                        <div class="attention-card">
+                            <div class="attention-header">
+                                <strong>Eduardo Alves Pereira</strong>
+                                <span class="badge-warning">Moderado</span>
+                            </div>
+                            <p><i class="ph ph-calendar-x"></i> Faltas consecutivas na última semana</p>
+                            <p><i class="ph ph-warning-circle"></i> 2 ocorrências disciplinares</p>
+                            <button class="btn-primary btn-sm">Agendar Reunião</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="sistema.js"></script>
+    <script>
+        function verDetalhesAluno(matricula) {
+            alert('Visualizando detalhes do aluno ' + matricula);
+        }
+
+        function abrirHistorico(matricula) {
+            alert('Abrindo histórico acadêmico do aluno ' + matricula);
+        }
+
+        function exportarRelatorio() {
+            alert('Exportando relatório de alunos...');
+        }
+
+        document.getElementById('searchAluno')?.addEventListener('input', function(e) {
+            const search = e.target.value.toLowerCase();
+            document.querySelectorAll('.data-table tbody tr').forEach(row => {
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(search) ? '' : 'none';
+            });
+        });
+    </script>
+</body>
+</html>

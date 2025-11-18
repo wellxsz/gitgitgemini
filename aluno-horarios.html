@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horários - Aluno</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inria+Sans:wght@400;700&family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        .timetable-grid {
+            display: grid;
+            grid-template-columns: 100px repeat(5, 1fr);
+            gap: 1px;
+            background: #e0e0e0;
+            border: 1px solid #e0e0e0;
+            margin-top: 20px;
+        }
+        .timetable-cell {
+            background: white;
+            padding: 15px 10px;
+            min-height: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .timetable-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: 600;
+            text-align: center;
+        }
+        .time-slot {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #495057;
+        }
+        .class-item {
+            text-align: center;
+        }
+        .class-subject {
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 5px;
+        }
+        .class-teacher {
+            font-size: 0.85rem;
+            color: #718096;
+        }
+        .class-room {
+            font-size: 0.75rem;
+            color: #a0aec0;
+            margin-top: 3px;
+        }
+        .break-cell {
+            background: #fff5e6 !important;
+            color: #ff9800;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-circle">PA</div>
+                <span>Colégio Paulo de Alcantara</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard_aluno.html" class="nav-item"><i class="ph-bold ph-house"></i> Visão Geral</a>
+                <a href="aluno-boletim.html" class="nav-item"><i class="ph-bold ph-file-text"></i> Boletim Escolar</a>
+                <a href="aluno-horarios.html" class="nav-item active"><i class="ph-bold ph-clock"></i> Horários</a>
+                <a href="calendario.html" class="nav-item"><i class="ph-bold ph-calendar"></i> Calendário</a>
+                <a href="aluno-comunicados.html" class="nav-item"><i class="ph-bold ph-megaphone"></i> Comunicados</a>
+                <a href="configuracoes.html" class="nav-item"><i class="ph-bold ph-gear"></i> Configuração</a>
+                <a href="login.html" class="nav-item logout"><i class="ph-bold ph-sign-out"></i> Logout</a>
+            </nav>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <header class="main-header">
+                <div class="welcome-message">
+                    <h1>Grade de Horários</h1>
+                    <p class="subtitle">3º Ano A - Ensino Médio</p>
+                </div>
+                <div class="user-profile">
+                    <i class="ph ph-bell"></i>
+                    <div class="user-info">
+                        <strong>Pedro Moreira</strong>
+                        <span>pedromoreira17@aluno.edu.br</span>
+                    </div>
+                    <div class="user-avatar">PM</div>
+                </div>
+            </header>
+
+            <div class="page-content">
+                <div class="filters-bar">
+                    <button class="btn-primary" onclick="window.print()">
+                        <i class="ph ph-printer"></i> Imprimir Horário
+                    </button>
+                    <button class="btn-secondary" onclick="baixarPDF()">
+                        <i class="ph ph-download"></i> Baixar PDF
+                    </button>
+                </div>
+
+                <div class="widget">
+                    <h2><i class="ph ph-calendar-blank"></i> Horário Semanal</h2>
+                    <div class="timetable-grid">
+                        <!-- Cabeçalho -->
+                        <div class="timetable-cell timetable-header">Horário</div>
+                        <div class="timetable-cell timetable-header">Segunda</div>
+                        <div class="timetable-cell timetable-header">Terça</div>
+                        <div class="timetable-cell timetable-header">Quarta</div>
+                        <div class="timetable-cell timetable-header">Quinta</div>
+                        <div class="timetable-cell timetable-header">Sexta</div>
+
+                        <!-- 7:00 - 7:50 -->
+                        <div class="timetable-cell time-slot">7:00 - 7:50</div>
+                        <div class="timetable-cell">
+                            <div class="class-item">
+                                <div class="class-subject">Matemática</div>
+                                <div class="class-teacher">Prof. Carlos Silva</div>
+                                <div class="class-room">Sala 201</div>
+                            </div>
+                        </div>
+                        <div class="timetable-cell">
+                            <div class="class-item">
+                                <div class="class-subject">Português</div>
+                                <div class="class-teacher">Profa. Maria Santos</div>
+                                <div class="class-room">Sala 201</div>
+                            </div>
+                        </div>
+                        <div class="timetable-cell">
+                            <div class="class-item">
+                                <div class="class-subject">Química</div>
+                                <div class="class-teacher">Profa. Ana Costa</div>
+                                <div class="class-room">Lab. 102</div>
+                            </div>
+                        </div>
+                        <div class="timetable-cell">
+                            <div class="class-item">
+                                <div class="class-subject">Física</div>
+                                <div class="class-teacher">Prof. Roberto Lima</div>
+                                <div class="class-room">Lab. 103</div>
+                            </div>
+                        </div>
+                        <div class="timetable-cell">
+                            <div class="class-item">
+                                <div class="class-subject">História</div>
+                                <div class="class-teacher">Prof. Fernando Alves</div>
+                                <div class="class-room">Sala 201</div>
+                            </div>
+                        </div>
+
+                        <!-- 7:50 - 8:40 -->
+                        <div class="timetable-cell time-slot">7:50 - 8:40</div>
+                        <div class="timetable-cell">
+                            <div class="class-item">
+                                <div class="class-subject">Matemática</div>
+                                <div class="class-teacher">Prof. Carlos Silva</div>
+                                <div class="class-room">Sala 201</div>
+                            </div>
+                        </div>
+                        <div class="timetable-cell">
+                            <div class="class-item">
+                                <div class="class-subject">Português</div>
+                                <div class="class-teacher">Profa. Maria Santos</div>
+                                <div class="class-room">Sala 201</div>
+                            </div>
+                        </div>
+                        <div class="timetable-cell">
+                            <div class="class-item">
+                                <div class="class-subject">Química</div>
+                                <div class="class-teacher">Profa. Ana Costa</div>
+                                <div class="class-room">Lab. 102</div>
+                            </div>
+                        </div>
+                        <div class="timetable-cell">
+                            <div class="class-item">
+                                <div class="class-subject">Física</div>
+                                <div class="class-teacher">Prof. Roberto Lima</div>
+                                <div class="class-room">Lab. 103</div>
+                            </div>
+                        </div>
+                        <div class="timetable-cell">
+                            <div class="class-item">
+                                <div class="class-subject">Geografia</div>
+                                <div class="class-teacher">Profa. Paula Mendes</div>
+                                <div class="class-room">Sala 201</div>
+                            </div>
+                        </div>
+
+                        <!-- 8:40 - 9:30 -->
+                        <div class="timetable-cell time-slot">8:40 - 9:30</div>
+                        <div class="timetable-cell">
+                            <div class="class-item">
+                                <div class="class-subject">Biologia</div>
+                                <div class="class-teacher">Prof. João Pedro</div>
+                                <div class="class-room">Lab. 101</div>
+                            </div>
+                        </div>
+                        <div class="timetable-cell">
+                            <div class="class-item">
+                                <div class="class-subject">História</div>
+                                <div class="class-teacher">Prof. Fernando Alves</div>
+                                <div class="class-room">Sala 201</div>
+                            </div>
+                        </div>
+                        <div class="timetable-cell">
+                            <div class="class-item">
+                                <div class="class-subject">Inglês</div>
+                                <div class="class-teacher">Prof. Michael Brown</div>
+                                <div class="class-room">Sala 205</div>
+                            </div>
+                        </div>
+                        <div class="timetable-cell">
+                            <div class="class-item">
+                                <div class="class-subject">Biologia</div>
+                                <div class="class-teacher">Prof. João Pedro</div>
+                                <div class="class-room">Lab. 101</div>
+                            </div>
+                        </div>
+                        <div class="timetable-cell">
+                            <div class="class-item">
+                                <div class="class-subject">Matemática</div>
+                                <div class="class-teacher">Prof. Carlos Silva</div>
+                                <div class="class-room">Sala 201</div>
+                            </div>
+                        </div>
+
+                        <!-- Intervalo -->
+                        <div class="timetable-cell time-slot">9:30 - 9:50</div>
+                        <div class="timetable-cell break-cell" style="grid-column: span 5;">INTERVALO</div>
+
+                        <!-- 9:50 - 10:40 -->
+                        <div class="timetable-cell time-slot">9:50 - 10:40</div>
+                        <div class="timetable-cell">
+                            <div class="class-item">
+                                <div class="class-subject">Ed. Física</div>
+                                <div class="class-teacher">Prof. Ricardo Souza</div>
+                                <div class="class-room">Quadra</div>
+                            </div>
+                        </div>
+                        <div class="timetable-cell">
+                            <div class="class-item">
+                                <div class="class-subject">Geografia</div>
+                                <div class="class-teacher">Profa. Paula Mendes</div>
+                                <div class="class-room">Sala 201</div>
+                            </div>
+                        </div>
+                        <div class="timetable-cell">
+                            <div class="class-item">
+                                <div class="class-subject">Matemática</div>
+                                <div class="class-teacher">Prof. Carlos Silva</div>
+                                <div class="class-room">Sala 201</div>
+                            </div>
+                        </div>
+                        <div class="timetable-cell">
+                            <div class="class-item">
+                                <div class="class-subject">Português</div>
+                                <div class="class-teacher">Profa. Maria Santos</div>
+                                <div class="class-room">Sala 201</div>
+                            </div>
+                        </div>
+                        <div class="timetable-cell">
+                            <div class="class-item">
+                                <div class="class-subject">Filosofia</div>
+                                <div class="class-teacher">Prof. Marcos Lima</div>
+                                <div class="class-room">Sala 203</div>
+                            </div>
+                        </div>
+
+                        <!-- 10:40 - 11:30 -->
+                        <div class="timetable-cell time-slot">10:40 - 11:30</div>
+                        <div class="timetable-cell">
+                            <div class="class-item">
+                                <div class="class-subject">Ed. Física</div>
+                                <div class="class-teacher">Prof. Ricardo Souza</div>
+                                <div class="class-room">Quadra</div>
+                            </div>
+                        </div>
+                        <div class="timetable-cell">
+                            <div class="class-item">
+                                <div class="class-subject">Inglês</div>
+                                <div class="class-teacher">Prof. Michael Brown</div>
+                                <div class="class-room">Sala 205</div>
+                            </div>
+                        </div>
+                        <div class="timetable-cell">
+                            <div class="class-item">
+                                <div class="class-subject">Filosofia</div>
+                                <div class="class-teacher">Prof. Marcos Lima</div>
+                                <div class="class-room">Sala 203</div>
+                            </div>
+                        </div>
+                        <div class="timetable-cell">
+                            <div class="class-item">
+                                <div class="class-subject">Sociologia</div>
+                                <div class="class-teacher">Profa. Clara Dias</div>
+                                <div class="class-room">Sala 204</div>
+                            </div>
+                        </div>
+                        <div class="timetable-cell">
+                            <div class="class-item">
+                                <div class="class-subject">Arte</div>
+                                <div class="class-teacher">Profa. Juliana Costa</div>
+                                <div class="class-room">Sala 210</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Info Adicional -->
+                <div class="info-cards">
+                    <div class="widget" style="padding: 20px;">
+                        <h3><i class="ph ph-info"></i> Informações Importantes</h3>
+                        <ul style="list-style: none; padding: 0; line-height: 2;">
+                            <li><i class="ph ph-clock"></i> Início das aulas: 7:00</li>
+                            <li><i class="ph ph-clock"></i> Término das aulas: 11:30</li>
+                            <li><i class="ph ph-coffee"></i> Intervalo: 9:30 - 9:50 (20 minutos)</li>
+                            <li><i class="ph ph-calendar"></i> Aulas de segunda a sexta-feira</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="sistema.js"></script>
+    <script>
+        function baixarPDF() {
+            alert('Funcionalidade de download em PDF será implementada em breve!');
+        }
+    </script>
+</body>
+</html>

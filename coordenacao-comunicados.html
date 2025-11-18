@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comunicados - Coordenação</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-circle">PA</div>
+                <span>Colégio Paulo de Alcantara</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard-coordenacao.html" class="nav-item"><i class="ph-bold ph-house"></i> <span>Dashboard</span></a>
+                <a href="coordenacao-alunos.html" class="nav-item"><i class="ph-bold ph-student"></i> <span>Alunos</span></a>
+                <a href="coordenacao-professores.html" class="nav-item"><i class="ph-bold ph-chalkboard-teacher"></i> <span>Professores</span></a>
+                <a href="coordenacao-turmas.html" class="nav-item"><i class="ph-bold ph-book-open"></i> <span>Turmas</span></a>
+                <a href="coordenacao-validacao.html" class="nav-item"><i class="ph-bold ph-check-square"></i> <span>Validação</span></a>
+                <a href="coordenacao-relatorios.html" class="nav-item"><i class="ph-bold ph-chart-line-up"></i> <span>Relatórios</span></a>
+                <a href="coordenacao-calendario.html" class="nav-item"><i class="ph-bold ph-calendar"></i> <span>Calendário</span></a>
+                <a href="coordenacao-comunicados.html" class="nav-item active"><i class="ph-bold ph-chat-dots"></i> <span>Comunicados</span></a>
+                <a href="configuracoes.html" class="nav-item"><i class="ph-bold ph-gear"></i> <span>Configurações</span></a>
+                <a href="login.html" class="nav-item logout"><i class="ph-bold ph-sign-out"></i> <span>Logout</span></a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="main-header">
+                <div class="welcome-message">
+                    <h1>Comunicados</h1>
+                    <p class="subtitle">Envie avisos para professores, alunos e pais</p>
+                </div>
+                <div class="user-profile">
+                    <i class="ph ph-bell"></i>
+                    <div class="user-info">
+                        <strong>Marina Rodrigues</strong>
+                        <span>marinarodrigues11@coor.edu.br</span>
+                    </div>
+                    <div class="user-avatar">MR</div>
+                </div>
+            </header>
+
+            <div class="page-content">
+                <div class="filters-bar">
+                    <button class="btn-primary" onclick="novoComunicado()">
+                        <i class="ph ph-plus"></i> Novo Comunicado
+                    </button>
+                    <div class="filter-group">
+                        <select class="filter-select">
+                            <option>Todos</option>
+                            <option>Enviados</option>
+                            <option>Rascunhos</option>
+                            <option>Agendados</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="comunicados-grid">
+                    <div class="comunicado-card">
+                        <div class="comunicado-header">
+                            <span class="badge-success">Enviado</span>
+                            <span class="comunicado-date">17/11/2025 15:30</span>
+                        </div>
+                        <h3>Reunião de Pais - 3º Ano</h3>
+                        <p>Informamos que a reunião de pais do 3º ano está agendada para o dia 25/11 às 18:00 no auditório...</p>
+                        <div class="comunicado-footer">
+                            <span><i class="ph ph-users"></i> 96 destinatários</span>
+                            <span><i class="ph ph-check-circle"></i> 78 visualizações</span>
+                        </div>
+                        <div class="comunicado-actions">
+                            <button class="btn-secondary btn-sm">
+                                <i class="ph ph-eye"></i> Ver
+                            </button>
+                            <button class="btn-secondary btn-sm">
+                                <i class="ph ph-copy"></i> Duplicar
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="comunicado-card">
+                        <div class="comunicado-header">
+                            <span class="badge-warning">Agendado</span>
+                            <span class="comunicado-date">Envio: 20/11/2025 08:00</span>
+                        </div>
+                        <h3>Feriado Prolongado</h3>
+                        <p>Comunicamos que não haverá aulas nos dias 20 e 21 de novembro devido ao feriado. O retorno será dia 22/11...</p>
+                        <div class="comunicado-footer">
+                            <span><i class="ph ph-users"></i> Todos os alunos</span>
+                        </div>
+                        <div class="comunicado-actions">
+                            <button class="btn-primary btn-sm">
+                                <i class="ph ph-pencil"></i> Editar
+                            </button>
+                            <button class="btn-danger btn-sm">
+                                <i class="ph ph-trash"></i> Cancelar
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="comunicado-card">
+                        <div class="comunicado-header">
+                            <span class="badge-secondary">Rascunho</span>
+                            <span class="comunicado-date">Salvo: 16/11/2025</span>
+                        </div>
+                        <h3>Encerramento do Bimestre</h3>
+                        <p>O 2º bimestre será encerrado no dia 30/11 com entrega dos boletins. Reforçamos a importância...</p>
+                        <div class="comunicado-footer">
+                            <span><i class="ph ph-users"></i> Não definido</span>
+                        </div>
+                        <div class="comunicado-actions">
+                            <button class="btn-primary btn-sm">
+                                <i class="ph ph-pencil"></i> Continuar
+                            </button>
+                            <button class="btn-danger btn-sm">
+                                <i class="ph ph-trash"></i> Excluir
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Novo Comunicado -->
+    <div id="modalComunicado" class="modal">
+        <div class="modal-content" style="max-width: 900px;">
+            <div class="modal-header">
+                <h2>Novo Comunicado</h2>
+                <button class="close-modal" onclick="fecharModalComunicado()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="formComunicado">
+                    <div class="form-group">
+                        <label>Destinatários *</label>
+                        <select class="form-input" multiple style="height: 100px;">
+                            <option>Todos os Alunos</option>
+                            <option>Todos os Professores</option>
+                            <option>Todos os Pais/Responsáveis</option>
+                            <option>3º Ano A</option>
+                            <option>2º Ano B</option>
+                            <option>1º Ano C</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Assunto *</label>
+                        <input type="text" class="form-input" placeholder="Digite o assunto">
+                    </div>
+                    <div class="form-group">
+                        <label>Mensagem *</label>
+                        <textarea class="form-input" rows="8" placeholder="Digite a mensagem do comunicado"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Enviar em</label>
+                            <select class="form-input">
+                                <option>Agora</option>
+                                <option>Agendar para depois</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Prioridade</label>
+                            <select class="form-input">
+                                <option>Normal</option>
+                                <option>Alta</option>
+                                <option>Urgente</option>
+                            </select>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="salvarRascunho()">
+                    <i class="ph ph-floppy-disk"></i> Salvar Rascunho
+                </button>
+                <button class="btn-primary" onclick="enviarComunicado()">
+                    <i class="ph ph-paper-plane-tilt"></i> Enviar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="sistema.js"></script>
+    <script>
+        function novoComunicado() {
+            document.getElementById('modalComunicado').style.display = 'flex';
+        }
+        
+        function fecharModalComunicado() {
+            document.getElementById('modalComunicado').style.display = 'none';
+        }
+        
+        function enviarComunicado() {
+            alert('Comunicado enviado com sucesso!');
+            fecharModalComunicado();
+        }
+        
+        function salvarRascunho() {
+            alert('Rascunho salvo!');
+            fecharModalComunicado();
+        }
+    </script>
+</body>
+</html>

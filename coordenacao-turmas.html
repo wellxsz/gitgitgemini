@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão de Turmas - Coordenação</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-circle">PA</div>
+                <span>Colégio Paulo de Alcantara</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard-coordenacao.html" class="nav-item"><i class="ph-bold ph-house"></i> <span>Dashboard</span></a>
+                <a href="gestao-alunos-avancada.html" class="nav-item"><i class="ph-bold ph-student"></i> <span>Alunos</span></a>
+                <a href="gestao-professores.html" class="nav-item"><i class="ph-bold ph-chalkboard-teacher"></i> <span>Professores</span></a>
+                <a href="coordenacao-turmas.html" class="nav-item active"><i class="ph-bold ph-book-open"></i> <span>Turmas</span></a>
+                <a href="coordenacao-validacao.html" class="nav-item"><i class="ph-bold ph-check-square"></i> <span>Validação</span></a>
+                <a href="relatorios.html" class="nav-item"><i class="ph-bold ph-chart-line-up"></i> <span>Relatórios</span></a>
+                <a href="calendario.html" class="nav-item"><i class="ph-bold ph-calendar"></i> <span>Calendário</span></a>
+                <a href="comunicados.html" class="nav-item"><i class="ph-bold ph-chat-dots"></i> <span>Comunicados</span></a>
+                <a href="configuracoes.html" class="nav-item"><i class="ph-bold ph-gear"></i> <span>Configurações</span></a>
+                <a href="login.html" class="nav-item logout"><i class="ph-bold ph-sign-out"></i> <span>Logout</span></a>
+            </nav>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <header class="main-header">
+                <div class="welcome-message">
+                    <h1>Gestão de Turmas</h1>
+                    <p class="subtitle">Administre turmas e suas configurações</p>
+                </div>
+                <div class="user-profile">
+                    <i class="ph ph-bell"></i>
+                    <div class="user-info">
+                        <strong>Marina Rodrigues</strong>
+                        <span>marinarodrigues11@coor.edu.br</span>
+                    </div>
+                    <div class="user-avatar">MR</div>
+                </div>
+            </header>
+
+            <div class="page-content">
+                <!-- Barra de Ações -->
+                <div class="filters-bar">
+                    <div class="filter-group">
+                        <input type="text" placeholder="Buscar turma..." class="filter-input" id="searchTurma">
+                    </div>
+                    <div class="filter-group">
+                        <select class="filter-select">
+                            <option>Todos os Turnos</option>
+                            <option>Manhã</option>
+                            <option>Tarde</option>
+                            <option>Noite</option>
+                        </select>
+                    </div>
+                    <button class="btn-primary" onclick="novaTurma()">
+                        <i class="ph ph-plus"></i> Nova Turma
+                    </button>
+                </div>
+
+                <!-- Cards de Turmas -->
+                <div class="turmas-grid">
+                    <div class="turma-card">
+                        <div class="turma-header">
+                            <div>
+                                <h3>3º Ano A</h3>
+                                <p>Ensino Médio</p>
+                            </div>
+                            <span class="turno-badge manha">Manhã</span>
+                        </div>
+                        <div class="turma-info">
+                            <div class="info-item">
+                                <i class="ph ph-users"></i>
+                                <span>32 alunos</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="ph ph-chalkboard-teacher"></i>
+                                <span>8 professores</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="ph ph-chart-line"></i>
+                                <span>Média: 8.2</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="ph ph-calendar-check"></i>
+                                <span>Freq: 94%</span>
+                            </div>
+                        </div>
+                        <div class="turma-actions">
+                            <button class="btn-primary btn-sm" onclick="editarTurma('3A')">
+                                <i class="ph ph-pencil"></i> Editar
+                            </button>
+                            <button class="btn-secondary btn-sm" onclick="verDetalhes('3A')">
+                                <i class="ph ph-eye"></i> Detalhes
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="turma-card">
+                        <div class="turma-header">
+                            <div>
+                                <h3>2º Ano B</h3>
+                                <p>Ensino Médio</p>
+                            </div>
+                            <span class="turno-badge tarde">Tarde</span>
+                        </div>
+                        <div class="turma-info">
+                            <div class="info-item">
+                                <i class="ph ph-users"></i>
+                                <span>28 alunos</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="ph ph-chalkboard-teacher"></i>
+                                <span>7 professores</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="ph ph-chart-line"></i>
+                                <span>Média: 7.8</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="ph ph-calendar-check"></i>
+                                <span>Freq: 91%</span>
+                            </div>
+                        </div>
+                        <div class="turma-actions">
+                            <button class="btn-primary btn-sm" onclick="editarTurma('2B')">
+                                <i class="ph ph-pencil"></i> Editar
+                            </button>
+                            <button class="btn-secondary btn-sm" onclick="verDetalhes('2B')">
+                                <i class="ph ph-eye"></i> Detalhes
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="turma-card">
+                        <div class="turma-header">
+                            <div>
+                                <h3>1º Ano C</h3>
+                                <p>Ensino Médio</p>
+                            </div>
+                            <span class="turno-badge manha">Manhã</span>
+                        </div>
+                        <div class="turma-info">
+                            <div class="info-item">
+                                <i class="ph ph-users"></i>
+                                <span>30 alunos</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="ph ph-chalkboard-teacher"></i>
+                                <span>8 professores</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="ph ph-chart-line"></i>
+                                <span>Média: 7.5</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="ph ph-calendar-check"></i>
+                                <span>Freq: 89%</span>
+                            </div>
+                        </div>
+                        <div class="turma-actions">
+                            <button class="btn-primary btn-sm" onclick="editarTurma('1C')">
+                                <i class="ph ph-pencil"></i> Editar
+                            </button>
+                            <button class="btn-secondary btn-sm" onclick="verDetalhes('1C')">
+                                <i class="ph ph-eye"></i> Detalhes
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="turma-card">
+                        <div class="turma-header">
+                            <div>
+                                <h3>9º Ano A</h3>
+                                <p>Ensino Fundamental</p>
+                            </div>
+                            <span class="turno-badge tarde">Tarde</span>
+                        </div>
+                        <div class="turma-info">
+                            <div class="info-item">
+                                <i class="ph ph-users"></i>
+                                <span>25 alunos</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="ph ph-chalkboard-teacher"></i>
+                                <span>6 professores</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="ph ph-chart-line"></i>
+                                <span>Média: 8.0</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="ph ph-calendar-check"></i>
+                                <span>Freq: 93%</span>
+                            </div>
+                        </div>
+                        <div class="turma-actions">
+                            <button class="btn-primary btn-sm" onclick="editarTurma('9A')">
+                                <i class="ph ph-pencil"></i> Editar
+                            </button>
+                            <button class="btn-secondary btn-sm" onclick="verDetalhes('9A')">
+                                <i class="ph ph-eye"></i> Detalhes
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Nova/Editar Turma -->
+    <div id="modalTurma" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Nova Turma</h2>
+                <button class="close-modal" onclick="fecharModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="formTurma">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nomeTurma">Nome da Turma *</label>
+                            <input type="text" id="nomeTurma" class="form-input" placeholder="Ex: 3º Ano A" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="anoLetivo">Ano Letivo *</label>
+                            <input type="text" id="anoLetivo" class="form-input" value="2025" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nivel">Nível de Ensino *</label>
+                            <select id="nivel" class="form-input" required>
+                                <option value="">Selecione...</option>
+                                <option>Ensino Fundamental I</option>
+                                <option>Ensino Fundamental II</option>
+                                <option>Ensino Médio</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="turno">Turno *</label>
+                            <select id="turno" class="form-input" required>
+                                <option value="">Selecione...</option>
+                                <option>Manhã</option>
+                                <option>Tarde</option>
+                                <option>Noite</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="sala">Sala</label>
+                            <input type="text" id="sala" class="form-input" placeholder="Ex: Sala 201">
+                        </div>
+                        <div class="form-group">
+                            <label for="vagas">Vagas</label>
+                            <input type="number" id="vagas" class="form-input" placeholder="Ex: 35">
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="fecharModal()">Cancelar</button>
+                <button class="btn-primary" onclick="salvarTurma()">Salvar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="sistema.js"></script>
+    <script>
+        function novaTurma() {
+            document.getElementById('modalTitle').textContent = 'Nova Turma';
+            document.getElementById('formTurma').reset();
+            document.getElementById('modalTurma').style.display = 'flex';
+        }
+
+        function editarTurma(id) {
+            document.getElementById('modalTitle').textContent = 'Editar Turma';
+            document.getElementById('modalTurma').style.display = 'flex';
+            // Preencher com dados existentes
+        }
+
+        function verDetalhes(id) {
+            alert('Visualizando detalhes da turma ' + id);
+        }
+
+        function fecharModal() {
+            document.getElementById('modalTurma').style.display = 'none';
+        }
+
+        function salvarTurma() {
+            alert('Turma salva com sucesso!');
+            fecharModal();
+        }
+
+        // Busca
+        document.getElementById('searchTurma')?.addEventListener('input', function(e) {
+            const search = e.target.value.toLowerCase();
+            document.querySelectorAll('.turma-card').forEach(card => {
+                const nome = card.querySelector('h3').textContent.toLowerCase();
+                card.style.display = nome.includes(search) ? 'block' : 'none';
+            });
+        });
+    </script>
+</body>
+</html>

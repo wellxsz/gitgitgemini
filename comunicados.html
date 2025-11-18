@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comunicados</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        .comunicados-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        .btn-novo-comunicado {
+            background-color: #092F76;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background-color 0.2s;
+        }
+        .btn-novo-comunicado:hover {
+            background-color: #072763;
+        }
+        .comunicados-grid {
+            display: grid;
+            gap: 20px;
+        }
+        .comunicado-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border: 1px solid #E0E0E0;
+            border-left: 5px solid #8ED6D7;
+            transition: transform 0.2s;
+        }
+        .comunicado-card:hover {
+            transform: translateX(5px);
+        }
+        .comunicado-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        .comunicado-header h3 {
+            margin: 0;
+            font-size: 1.3rem;
+            color: #092F76;
+        }
+        .comunicado-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 0.9rem;
+            color: #6c757d;
+            margin-bottom: 15px;
+        }
+        .comunicado-meta span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .comunicado-conteudo {
+            color: #212529;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        .comunicado-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 1px solid #E0E0E0;
+        }
+        .tag-destinatario {
+            background-color: #f0f4f8;
+            color: #092F76;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .comunicado-acoes {
+            display: flex;
+            gap: 10px;
+        }
+        .btn-acao {
+            color: #6c757d;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .btn-acao:hover {
+            color: #092F76;
+        }
+        .badge-urgente {
+            background-color: #dc3545;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-circle">PA</div>
+                <span>Colégio Paulo de Alcantara</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard-coordenacao.html" class="nav-item"><i class="ph-bold ph-house"></i> <span>Dashboard</span></a>
+                <a href="gestao-alunos-avancada.html" class="nav-item"><i class="ph-bold ph-student"></i> <span>Alunos</span></a>
+                <a href="gestao-professores.html" class="nav-item"><i class="ph-bold ph-chalkboard-teacher"></i> <span>Professores</span></a>
+                <a href="gestao-turmas.html" class="nav-item"><i class="ph-bold ph-book-open"></i> <span>Turmas</span></a>
+                <a href="relatorios.html" class="nav-item"><i class="ph-bold ph-chart-line-up"></i> <span>Relatórios</span></a>
+                <a href="calendario.html" class="nav-item"><i class="ph-bold ph-calendar"></i> <span>Calendário</span></a>
+                <a href="comunicados.html" class="nav-item active"><i class="ph-bold ph-chat-dots"></i> <span>Comunicados</span></a>
+                <a href="configuracoes.html" class="nav-item"><i class="ph-bold ph-gear"></i> <span>Configurações</span></a>
+                <a href="index.html" class="nav-item logout"><i class="ph-bold ph-sign-out"></i> <span>Logout</span></a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div class="comunicados-header">
+                <div class="page-title-section">
+                    <h1>Comunicados</h1>
+                    <p>Gerencie e envie comunicados para a comunidade escolar</p>
+                </div>
+                <button class="btn-novo-comunicado">
+                    <i class="ph ph-plus-circle"></i>
+                    Novo Comunicado
+                </button>
+            </div>
+
+            <div class="comunicados-grid">
+                <div class="comunicado-card">
+                    <div class="comunicado-header">
+                        <h3>Reunião de Pais - 4º Bimestre</h3>
+                        <span class="badge-urgente">URGENTE</span>
+                    </div>
+                    <div class="comunicado-meta">
+                        <span><i class="ph ph-user"></i> Marina Rodrigues</span>
+                        <span><i class="ph ph-calendar"></i> 10 de Out, 2025</span>
+                        <span><i class="ph ph-eye"></i> 234 visualizações</span>
+                    </div>
+                    <div class="comunicado-conteudo">
+                        <p>Informamos que a reunião de pais do 4º bimestre está agendada para o dia 18 de outubro, às 19h, no auditório da escola. Contamos com a presença de todos os responsáveis.</p>
+                    </div>
+                    <div class="comunicado-footer">
+                        <span class="tag-destinatario">Pais e Responsáveis</span>
+                        <div class="comunicado-acoes">
+                            <i class="ph ph-pencil-simple btn-acao"></i>
+                            <i class="ph ph-trash btn-acao"></i>
+                            <i class="ph ph-share-network btn-acao"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="comunicado-card">
+                    <div class="comunicado-header">
+                        <h3>Calendário de Provas - 4º Bimestre</h3>
+                    </div>
+                    <div class="comunicado-meta">
+                        <span><i class="ph ph-user"></i> João Silva</span>
+                        <span><i class="ph ph-calendar"></i> 8 de Out, 2025</span>
+                        <span><i class="ph ph-eye"></i> 456 visualizações</span>
+                    </div>
+                    <div class="comunicado-conteudo">
+                        <p>Segue o calendário de provas do 4º bimestre. Matemática: 15/10, Português: 17/10, História: 20/10, Geografia: 22/10, Ciências: 24/10. Bons estudos!</p>
+                    </div>
+                    <div class="comunicado-footer">
+                        <span class="tag-destinatario">Alunos e Professores</span>
+                        <div class="comunicado-acoes">
+                            <i class="ph ph-pencil-simple btn-acao"></i>
+                            <i class="ph ph-trash btn-acao"></i>
+                            <i class="ph ph-share-network btn-acao"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="comunicado-card">
+                    <div class="comunicado-header">
+                        <h3>Feriado do Dia do Professor</h3>
+                    </div>
+                    <div class="comunicado-meta">
+                        <span><i class="ph ph-user"></i> Secretaria</span>
+                        <span><i class="ph ph-calendar"></i> 5 de Out, 2025</span>
+                        <span><i class="ph ph-eye"></i> 189 visualizações</span>
+                    </div>
+                    <div class="comunicado-conteudo">
+                        <p>Informamos que no dia 28 de outubro não haverá aulas em comemoração ao Dia do Professor. As atividades serão retomadas normalmente no dia 29.</p>
+                    </div>
+                    <div class="comunicado-footer">
+                        <span class="tag-destinatario">Toda a Comunidade</span>
+                        <div class="comunicado-acoes">
+                            <i class="ph ph-pencil-simple btn-acao"></i>
+                            <i class="ph ph-trash btn-acao"></i>
+                            <i class="ph ph-share-network btn-acao"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="comunicado-card">
+                    <div class="comunicado-header">
+                        <h3>Atualização do Sistema NEXUS</h3>
+                    </div>
+                    <div class="comunicado-meta">
+                        <span><i class="ph ph-user"></i> Suporte TI</span>
+                        <span><i class="ph ph-calendar"></i> 1 de Out, 2025</span>
+                        <span><i class="ph ph-eye"></i> 567 visualizações</span>
+                    </div>
+                    <div class="comunicado-conteudo">
+                        <p>O sistema NEXUS passará por manutenção no dia 12 de outubro das 22h às 2h. Durante este período, o acesso pode ficar instável. Pedimos compreensão.</p>
+                    </div>
+                    <div class="comunicado-footer">
+                        <span class="tag-destinatario">Professores e Secretaria</span>
+                        <div class="comunicado-acoes">
+                            <i class="ph ph-pencil-simple btn-acao"></i>
+                            <i class="ph ph-trash btn-acao"></i>
+                            <i class="ph ph-share-network btn-acao"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="sistema.js"></script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão de Turmas</title>
+    <link rel="stylesheet" href="gestao-alunos.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-circle">PA</div>
+                <span>Colégio Paulo de Alcantara</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard-coordenacao.html" class="nav-item"><i class="ph-bold ph-house"></i> <span>Dashboard</span></a>
+                <a href="gestao-alunos-avancada.html" class="nav-item"><i class="ph-bold ph-student"></i> <span>Alunos</span></a>
+                <a href="gestao-professores.html" class="nav-item"><i class="ph-bold ph-chalkboard-teacher"></i> <span>Professores</span></a>
+                <a href="gestao-turmas.html" class="nav-item active"><i class="ph-bold ph-book-open"></i> <span>Turmas</span></a>
+                <a href="relatorios.html" class="nav-item"><i class="ph-bold ph-chart-line-up"></i> <span>Relatórios</span></a>
+                <a href="calendario.html" class="nav-item"><i class="ph-bold ph-calendar"></i> <span>Calendário</span></a>
+                <a href="comunicados.html" class="nav-item"><i class="ph-bold ph-chat-dots"></i> <span>Comunicados</span></a>
+                <a href="configuracoes.html" class="nav-item"><i class="ph-bold ph-gear"></i> <span>Configurações</span></a>
+                <a href="login.html" class="nav-item logout"><i class="ph-bold ph-sign-out"></i> <span>Logout</span></a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div class="page-title-section">
+                <h1>Gestão de Turmas</h1>
+                <p>Cadastro e gerenciamento de turmas e disciplinas</p>
+            </div>
+
+            <div class="table-container">
+                <div class="table-header">
+                    <h2>Lista de Turmas</h2>
+                    <div class="search-bar">
+                        <i class="ph ph-magnifying-glass"></i>
+                        <input type="text" placeholder="Pesquisar por turma ou professor">
+                    </div>
+                </div>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Turma</th>
+                            <th>Professor Responsável</th>
+                            <th>Turno</th>
+                            <th>Total Alunos</th>
+                            <th>Disciplinas</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1º Ano A</strong></td>
+                            <td>Prof. Maria Silva</td>
+                            <td>Matutino</td>
+                            <td>32</td>
+                            <td>12</td>
+                            <td><span class="status-tag-table ativo">Ativo</span></td>
+                            <td class="actions-cell">
+                                <a href="#" class="action-icon"><i class="ph ph-pencil-simple"></i></a>
+                                <a href="#" class="action-icon"><i class="ph ph-eye"></i></a>
+                                <a href="#" class="action-icon"><i class="ph ph-users"></i></a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>2º Ano A</strong></td>
+                            <td>Prof. João Santos</td>
+                            <td>Matutino</td>
+                            <td>28</td>
+                            <td>12</td>
+                            <td><span class="status-tag-table ativo">Ativo</span></td>
+                            <td class="actions-cell">
+                                <a href="#" class="action-icon"><i class="ph ph-pencil-simple"></i></a>
+                                <a href="#" class="action-icon"><i class="ph ph-eye"></i></a>
+                                <a href="#" class="action-icon"><i class="ph ph-users"></i></a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>3º Ano A</strong></td>
+                            <td>Prof. Ana Costa</td>
+                            <td>Vespertino</td>
+                            <td>30</td>
+                            <td>12</td>
+                            <td><span class="status-tag-table ativo">Ativo</span></td>
+                            <td class="actions-cell">
+                                <a href="#" class="action-icon"><i class="ph ph-pencil-simple"></i></a>
+                                <a href="#" class="action-icon"><i class="ph ph-eye"></i></a>
+                                <a href="#" class="action-icon"><i class="ph ph-users"></i></a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>3º Ano B</strong></td>
+                            <td>Prof. Carlos Lima</td>
+                            <td>Vespertino</td>
+                            <td>31</td>
+                            <td>12</td>
+                            <td><span class="status-tag-table ativo">Ativo</span></td>
+                            <td class="actions-cell">
+                                <a href="#" class="action-icon"><i class="ph ph-pencil-simple"></i></a>
+                                <a href="#" class="action-icon"><i class="ph ph-eye"></i></a>
+                                <a href="#" class="action-icon"><i class="ph ph-users"></i></a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>1º Ano B</strong></td>
+                            <td>Prof. Beatriz Oliveira</td>
+                            <td>Noturno</td>
+                            <td>25</td>
+                            <td>12</td>
+                            <td><span class="status-tag-table trancado">Inativo</span></td>
+                            <td class="actions-cell">
+                                <a href="#" class="action-icon"><i class="ph ph-pencil-simple"></i></a>
+                                <a href="#" class="action-icon"><i class="ph ph-eye"></i></a>
+                                <a href="#" class="action-icon"><i class="ph ph-users"></i></a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+    <!-- Added sistema.js for interactive functionality -->
+    <script src="sistema.js"></script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendário - Coordenação</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-circle">PA</div>
+                <span>Colégio Paulo de Alcantara</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard-coordenacao.html" class="nav-item"><i class="ph-bold ph-house"></i> <span>Dashboard</span></a>
+                <a href="coordenacao-alunos.html" class="nav-item"><i class="ph-bold ph-student"></i> <span>Alunos</span></a>
+                <a href="coordenacao-professores.html" class="nav-item"><i class="ph-bold ph-chalkboard-teacher"></i> <span>Professores</span></a>
+                <a href="coordenacao-turmas.html" class="nav-item"><i class="ph-bold ph-book-open"></i> <span>Turmas</span></a>
+                <a href="coordenacao-validacao.html" class="nav-item"><i class="ph-bold ph-check-square"></i> <span>Validação</span></a>
+                <a href="coordenacao-relatorios.html" class="nav-item"><i class="ph-bold ph-chart-line-up"></i> <span>Relatórios</span></a>
+                <a href="coordenacao-calendario.html" class="nav-item active"><i class="ph-bold ph-calendar"></i> <span>Calendário</span></a>
+                <a href="coordenacao-comunicados.html" class="nav-item"><i class="ph-bold ph-chat-dots"></i> <span>Comunicados</span></a>
+                <a href="configuracoes.html" class="nav-item"><i class="ph-bold ph-gear"></i> <span>Configurações</span></a>
+                <a href="login.html" class="nav-item logout"><i class="ph-bold ph-sign-out"></i> <span>Logout</span></a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="main-header">
+                <div class="welcome-message">
+                    <h1>Calendário Escolar</h1>
+                    <p class="subtitle">Gerencie eventos e datas importantes</p>
+                </div>
+                <div class="user-profile">
+                    <i class="ph ph-bell"></i>
+                    <div class="user-info">
+                        <strong>Marina Rodrigues</strong>
+                        <span>marinarodrigues11@coor.edu.br</span>
+                    </div>
+                    <div class="user-avatar">MR</div>
+                </div>
+            </header>
+
+            <div class="page-content">
+                <div class="filters-bar">
+                    <button class="btn-primary" onclick="novoEvento()">
+                        <i class="ph ph-plus"></i> Novo Evento
+                    </button>
+                    <button class="btn-secondary" onclick="window.print()">
+                        <i class="ph ph-printer"></i> Imprimir
+                    </button>
+                </div>
+
+                <div class="calendar-container">
+                    <div class="calendar-header">
+                        <button class="calendar-nav" onclick="mesAnterior()">
+                            <i class="ph ph-caret-left"></i>
+                        </button>
+                        <h2 id="mesAtual">Novembro 2025</h2>
+                        <button class="calendar-nav" onclick="proximoMes()">
+                            <i class="ph ph-caret-right"></i>
+                        </button>
+                    </div>
+                    <div class="calendar-grid" id="calendarGrid">
+                        <!-- Será preenchido via JavaScript -->
+                    </div>
+                </div>
+
+                <div class="widget">
+                    <h2><i class="ph ph-calendar-check"></i> Próximos Eventos</h2>
+                    <div class="events-list">
+                        <div class="event-item">
+                            <div class="event-date">
+                                <span class="event-day">22</span>
+                                <span class="event-month">NOV</span>
+                            </div>
+                            <div class="event-details">
+                                <h4>Conselho de Classe - 3º Ano</h4>
+                                <p><i class="ph ph-clock"></i> 14:00 - 17:00</p>
+                                <p><i class="ph ph-map-pin"></i> Sala de Reuniões</p>
+                            </div>
+                            <button class="btn-secondary btn-sm">Editar</button>
+                        </div>
+                        <div class="event-item">
+                            <div class="event-date">
+                                <span class="event-day">25</span>
+                                <span class="event-month">NOV</span>
+                            </div>
+                            <div class="event-details">
+                                <h4>Reunião de Pais e Mestres</h4>
+                                <p><i class="ph ph-clock"></i> 18:00 - 21:00</p>
+                                <p><i class="ph ph-map-pin"></i> Auditório</p>
+                            </div>
+                            <button class="btn-secondary btn-sm">Editar</button>
+                        </div>
+                        <div class="event-item">
+                            <div class="event-date">
+                                <span class="event-day">30</span>
+                                <span class="event-month">NOV</span>
+                            </div>
+                            <div class="event-details">
+                                <h4>Encerramento do Bimestre</h4>
+                                <p><i class="ph ph-clock"></i> Dia todo</p>
+                                <p><i class="ph ph-info"></i> Entrega de boletins</p>
+                            </div>
+                            <button class="btn-secondary btn-sm">Editar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="sistema.js"></script>
+    <script>
+        function criarCalendario() {
+            const grid = document.getElementById('calendarGrid');
+            const diasSemana = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+            
+            // Cabeçalho
+            diasSemana.forEach(dia => {
+                const celula = document.createElement('div');
+                celula.className = 'calendar-day-name';
+                celula.textContent = dia;
+                grid.appendChild(celula);
+            });
+            
+            // Dias
+            for (let i = 1; i <= 30; i++) {
+                const celula = document.createElement('div');
+                celula.className = 'calendar-day';
+                celula.textContent = i;
+                
+                // Marcar dias com eventos
+                if ([22, 25, 30].includes(i)) {
+                    celula.classList.add('has-event');
+                }
+                
+                // Dia atual
+                if (i === 18) {
+                    celula.classList.add('today');
+                }
+                
+                grid.appendChild(celula);
+            }
+        }
+        
+        function novoEvento() {
+            alert('Modal de novo evento será aberto');
+        }
+        
+        function mesAnterior() {
+            alert('Navegando para mês anterior');
+        }
+        
+        function proximoMes() {
+            alert('Navegando para próximo mês');
+        }
+        
+        criarCalendario();
+    </script>
+</body>
+</html>

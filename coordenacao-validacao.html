@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validação de Notas - Coordenação</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-circle">PA</div>
+                <span>Colégio Paulo de Alcantara</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard-coordenacao.html" class="nav-item"><i class="ph-bold ph-house"></i> <span>Dashboard</span></a>
+                <a href="gestao-alunos-avancada.html" class="nav-item"><i class="ph-bold ph-student"></i> <span>Alunos</span></a>
+                <a href="gestao-professores.html" class="nav-item"><i class="ph-bold ph-chalkboard-teacher"></i> <span>Professores</span></a>
+                <a href="coordenacao-turmas.html" class="nav-item"><i class="ph-bold ph-book-open"></i> <span>Turmas</span></a>
+                <a href="coordenacao-validacao.html" class="nav-item active"><i class="ph-bold ph-check-square"></i> <span>Validação</span></a>
+                <a href="relatorios.html" class="nav-item"><i class="ph-bold ph-chart-line-up"></i> <span>Relatórios</span></a>
+                <a href="calendario.html" class="nav-item"><i class="ph-bold ph-calendar"></i> <span>Calendário</span></a>
+                <a href="comunicados.html" class="nav-item"><i class="ph-bold ph-chat-dots"></i> <span>Comunicados</span></a>
+                <a href="configuracoes.html" class="nav-item"><i class="ph-bold ph-gear"></i> <span>Configurações</span></a>
+                <a href="login.html" class="nav-item logout"><i class="ph-bold ph-sign-out"></i> <span>Logout</span></a>
+            </nav>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <header class="main-header">
+                <div class="welcome-message">
+                    <h1>Validação de Notas</h1>
+                    <p class="subtitle">Aprove ou rejeite lançamentos de notas</p>
+                </div>
+                <div class="user-profile">
+                    <i class="ph ph-bell"></i>
+                    <div class="user-info">
+                        <strong>Marina Rodrigues</strong>
+                        <span>marinarodrigues11@coor.edu.br</span>
+                    </div>
+                    <div class="user-avatar">MR</div>
+                </div>
+            </header>
+
+            <div class="page-content">
+                <!-- Filtros -->
+                <div class="filters-bar">
+                    <div class="filter-group">
+                        <select class="filter-select">
+                            <option>Todos os Status</option>
+                            <option selected>Pendentes</option>
+                            <option>Aprovados</option>
+                            <option>Rejeitados</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <select class="filter-select">
+                            <option>Todas as Turmas</option>
+                            <option>3º Ano A</option>
+                            <option>2º Ano B</option>
+                            <option>1º Ano C</option>
+                        </select>
+                    </div>
+                    <button class="btn-primary" onclick="aprovarTodos()">
+                        <i class="ph ph-check-circle"></i> Aprovar Todos
+                    </button>
+                </div>
+
+                <!-- Lista de Validações -->
+                <div class="widget">
+                    <h2><i class="ph ph-clock-countdown"></i> Lançamentos Pendentes</h2>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th><input type="checkbox" onclick="selecionarTodos(this)"></th>
+                                    <th>Professor</th>
+                                    <th>Disciplina</th>
+                                    <th>Turma</th>
+                                    <th>Avaliação</th>
+                                    <th>Data Lançamento</th>
+                                    <th>Alunos</th>
+                                    <th>Status</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><input type="checkbox" class="select-row"></td>
+                                    <td><strong>Prof. Carlos Silva</strong></td>
+                                    <td>Matemática</td>
+                                    <td>3º Ano A</td>
+                                    <td>Prova Bimestral</td>
+                                    <td>17/11/2025</td>
+                                    <td>32</td>
+                                    <td><span class="status-tag pendente">Pendente</span></td>
+                                    <td>
+                                        <button class="btn-success btn-sm" onclick="aprovar(this)">
+                                            <i class="ph ph-check"></i> Aprovar
+                                        </button>
+                                        <button class="btn-danger btn-sm" onclick="rejeitar(this)">
+                                            <i class="ph ph-x"></i> Rejeitar
+                                        </button>
+                                        <button class="btn-secondary btn-sm" onclick="visualizar(this)">
+                                            <i class="ph ph-eye"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><input type="checkbox" class="select-row"></td>
+                                    <td><strong>Profa. Maria Santos</strong></td>
+                                    <td>Português</td>
+                                    <td>2º Ano B</td>
+                                    <td>Trabalho em Grupo</td>
+                                    <td>17/11/2025</td>
+                                    <td>28</td>
+                                    <td><span class="status-tag pendente">Pendente</span></td>
+                                    <td>
+                                        <button class="btn-success btn-sm" onclick="aprovar(this)">
+                                            <i class="ph ph-check"></i> Aprovar
+                                        </button>
+                                        <button class="btn-danger btn-sm" onclick="rejeitar(this)">
+                                            <i class="ph ph-x"></i> Rejeitar
+                                        </button>
+                                        <button class="btn-secondary btn-sm" onclick="visualizar(this)">
+                                            <i class="ph ph-eye"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><input type="checkbox" class="select-row"></td>
+                                    <td><strong>Prof. João Pedro</strong></td>
+                                    <td>Biologia</td>
+                                    <td>3º Ano A</td>
+                                    <td>Seminário</td>
+                                    <td>16/11/2025</td>
+                                    <td>32</td>
+                                    <td><span class="status-tag pendente">Pendente</span></td>
+                                    <td>
+                                        <button class="btn-success btn-sm" onclick="aprovar(this)">
+                                            <i class="ph ph-check"></i> Aprovar
+                                        </button>
+                                        <button class="btn-danger btn-sm" onclick="rejeitar(this)">
+                                            <i class="ph ph-x"></i> Rejeitar
+                                        </button>
+                                        <button class="btn-secondary btn-sm" onclick="visualizar(this)">
+                                            <i class="ph ph-eye"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><input type="checkbox" class="select-row"></td>
+                                    <td><strong>Profa. Ana Costa</strong></td>
+                                    <td>Química</td>
+                                    <td>1º Ano C</td>
+                                    <td>Prova Parcial</td>
+                                    <td>15/11/2025</td>
+                                    <td>30</td>
+                                    <td><span class="status-tag pendente">Pendente</span></td>
+                                    <td>
+                                        <button class="btn-success btn-sm" onclick="aprovar(this)">
+                                            <i class="ph ph-check"></i> Aprovar
+                                        </button>
+                                        <button class="btn-danger btn-sm" onclick="rejeitar(this)">
+                                            <i class="ph ph-x"></i> Rejeitar
+                                        </button>
+                                        <button class="btn-secondary btn-sm" onclick="visualizar(this)">
+                                            <i class="ph ph-eye"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Histórico -->
+                <div class="widget">
+                    <h2><i class="ph ph-clock-clockwise"></i> Histórico Recente</h2>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Professor</th>
+                                    <th>Disciplina</th>
+                                    <th>Turma</th>
+                                    <th>Avaliação</th>
+                                    <th>Validado em</th>
+                                    <th>Status</th>
+                                    <th>Validado por</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Prof. Roberto Lima</td>
+                                    <td>Física</td>
+                                    <td>3º Ano A</td>
+                                    <td>Prova Bimestral</td>
+                                    <td>14/11/2025 15:30</td>
+                                    <td><span class="status aprovado">Aprovado</span></td>
+                                    <td>Marina Rodrigues</td>
+                                </tr>
+                                <tr>
+                                    <td>Prof. Fernando Alves</td>
+                                    <td>História</td>
+                                    <td>2º Ano B</td>
+                                    <td>Trabalho</td>
+                                    <td>13/11/2025 10:20</td>
+                                    <td><span class="status aprovado">Aprovado</span></td>
+                                    <td>Marina Rodrigues</td>
+                                </tr>
+                                <tr>
+                                    <td>Profa. Paula Mendes</td>
+                                    <td>Geografia</td>
+                                    <td>1º Ano C</td>
+                                    <td>Prova Parcial</td>
+                                    <td>12/11/2025 16:45</td>
+                                    <td><span class="status reprovado">Rejeitado</span></td>
+                                    <td>Marina Rodrigues</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal de Visualização -->
+    <div id="modalVisualizacao" class="modal">
+        <div class="modal-content" style="max-width: 1000px;">
+            <div class="modal-header">
+                <h2>Visualização de Notas</h2>
+                <button class="close-modal" onclick="fecharModalVisualizacao()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="info-section">
+                    <p><strong>Professor:</strong> Prof. Carlos Silva</p>
+                    <p><strong>Disciplina:</strong> Matemática - 3º Ano A</p>
+                    <p><strong>Avaliação:</strong> Prova Bimestral</p>
+                    <p><strong>Data:</strong> 17/11/2025</p>
+                </div>
+                <div class="table-container" style="margin-top: 20px;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Matrícula</th>
+                                <th>Nome</th>
+                                <th>Nota</th>
+                                <th>Observação</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>20230301</td>
+                                <td>Ana Carolina Silva</td>
+                                <td>8.5</td>
+                                <td>Ótimo desempenho</td>
+                            </tr>
+                            <tr>
+                                <td>20230302</td>
+                                <td>Bruno Santos Costa</td>
+                                <td>7.2</td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td>20230303</td>
+                                <td>Carlos Eduardo Lima</td>
+                                <td>6.8</td>
+                                <td>-</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-success" onclick="aprovarModal()">
+                    <i class="ph ph-check-circle"></i> Aprovar
+                </button>
+                <button class="btn-danger" onclick="rejeitarModal()">
+                    <i class="ph ph-x-circle"></i> Rejeitar
+                </button>
+                <button class="btn-secondary" onclick="fecharModalVisualizacao()">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="sistema.js"></script>
+    <script>
+        function selecionarTodos(checkbox) {
+            document.querySelectorAll('.select-row').forEach(cb => cb.checked = checkbox.checked);
+        }
+
+        function aprovar(btn) {
+            const row = btn.closest('tr');
+            row.querySelector('.status-tag').className = 'status-tag aprovado';
+            row.querySelector('.status-tag').textContent = 'Aprovado';
+            row.querySelector('td:last-child').innerHTML = '<span style="color: #00cc66;"><i class="ph-fill ph-check-circle"></i> Aprovado</span>';
+        }
+
+        function rejeitar(btn) {
+            const motivo = prompt('Informe o motivo da rejeição:');
+            if (motivo) {
+                const row = btn.closest('tr');
+                row.querySelector('.status-tag').className = 'status-tag reprovado';
+                row.querySelector('.status-tag').textContent = 'Rejeitado';
+                row.querySelector('td:last-child').innerHTML = '<span style="color: #ff6b6b;"><i class="ph-fill ph-x-circle"></i> Rejeitado</span>';
+            }
+        }
+
+        function visualizar(btn) {
+            document.getElementById('modalVisualizacao').style.display = 'flex';
+        }
+
+        function fecharModalVisualizacao() {
+            document.getElementById('modalVisualizacao').style.display = 'none';
+        }
+
+        function aprovarModal() {
+            alert('Notas aprovadas com sucesso!');
+            fecharModalVisualizacao();
+        }
+
+        function rejeitarModal() {
+            const motivo = prompt('Informe o motivo da rejeição:');
+            if (motivo) {
+                alert('Notas rejeitadas. Professor será notificado.');
+                fecharModalVisualizacao();
+            }
+        }
+
+        function aprovarTodos() {
+            const selecionados = document.querySelectorAll('.select-row:checked').length;
+            if (selecionados === 0) {
+                alert('Selecione ao menos um lançamento para aprovar.');
+                return;
+            }
+            if (confirm(`Deseja aprovar ${selecionados} lançamento(s) selecionado(s)?`)) {
+                alert('Lançamentos aprovados com sucesso!');
+            }
+        }
+    </script>
+</body>
+</html>

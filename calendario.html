@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendário</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        .calendario-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 25px;
+            margin-top: 2rem;
+        }
+        .calendario-principal {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border: 1px solid #E0E0E0;
+        }
+        .mes-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        .mes-nav h2 {
+            margin: 0;
+            font-size: 1.8rem;
+            color: #092F76;
+        }
+        .mes-nav button {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #092F76;
+            padding: 5px 10px;
+        }
+        .calendario-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+        }
+        .dia-semana {
+            text-align: center;
+            font-weight: 700;
+            color: #6c757d;
+            padding: 10px;
+        }
+        .dia {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.2s;
+            position: relative;
+        }
+        .dia:hover {
+            background-color: #f0f4f8;
+        }
+        .dia.hoje {
+            background-color: #092F76;
+            color: white;
+            font-weight: 700;
+        }
+        .dia.evento::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            width: 6px;
+            height: 6px;
+            background-color: #8ED6D7;
+            border-radius: 50%;
+        }
+        .dia.hoje.evento::after {
+            background-color: white;
+        }
+        .eventos-sidebar {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border: 1px solid #E0E0E0;
+        }
+        .eventos-sidebar h3 {
+            margin: 0 0 20px;
+            color: #092F76;
+        }
+        .evento-item {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid #8ED6D7;
+            background-color: #f8f9fa;
+        }
+        .evento-item h4 {
+            margin: 0 0 5px;
+            font-size: 1rem;
+            color: #212529;
+        }
+        .evento-item p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+        .evento-item.prova {
+            border-left-color: #dc3545;
+        }
+        .evento-item.reuniao {
+            border-left-color: #ffc107;
+        }
+        .evento-item.feriado {
+            border-left-color: #28a745;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-circle">PA</div>
+                <span>Colégio Paulo de Alcantara</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard-coordenacao.html" class="nav-item"><i class="ph-bold ph-house"></i> <span>Dashboard</span></a>
+                <a href="gestao-alunos-avancada.html" class="nav-item"><i class="ph-bold ph-student"></i> <span>Alunos</span></a>
+                <a href="gestao-professores.html" class="nav-item"><i class="ph-bold ph-chalkboard-teacher"></i> <span>Professores</span></a>
+                <a href="gestao-turmas.html" class="nav-item"><i class="ph-bold ph-book-open"></i> <span>Turmas</span></a>
+                <a href="relatorios.html" class="nav-item"><i class="ph-bold ph-chart-line-up"></i> <span>Relatórios</span></a>
+                <a href="calendario.html" class="nav-item active"><i class="ph-bold ph-calendar"></i> <span>Calendário</span></a>
+                <a href="comunicados.html" class="nav-item"><i class="ph-bold ph-chat-dots"></i> <span>Comunicados</span></a>
+                <a href="configuracoes.html" class="nav-item"><i class="ph-bold ph-gear"></i> <span>Configurações</span></a>
+                <a href="index.html" class="nav-item logout"><i class="ph-bold ph-sign-out"></i> <span>Logout</span></a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div class="page-title-section">
+                <h1>Calendário Escolar</h1>
+                <p>Visualize e gerencie eventos, provas e atividades</p>
+            </div>
+
+            <div class="calendario-container">
+                <div class="calendario-principal">
+                    <div class="mes-nav">
+                        <button><i class="ph ph-caret-left"></i></button>
+                        <h2>Outubro 2025</h2>
+                        <button><i class="ph ph-caret-right"></i></button>
+                    </div>
+
+                    <div class="calendario-grid">
+                        <div class="dia-semana">Dom</div>
+                        <div class="dia-semana">Seg</div>
+                        <div class="dia-semana">Ter</div>
+                        <div class="dia-semana">Qua</div>
+                        <div class="dia-semana">Qui</div>
+                        <div class="dia-semana">Sex</div>
+                        <div class="dia-semana">Sáb</div>
+
+                        <div class="dia"></div>
+                        <div class="dia"></div>
+                        <div class="dia"></div>
+                        <div class="dia">1</div>
+                        <div class="dia">2</div>
+                        <div class="dia evento">3</div>
+                        <div class="dia">4</div>
+                        
+                        <div class="dia">5</div>
+                        <div class="dia">6</div>
+                        <div class="dia">7</div>
+                        <div class="dia">8</div>
+                        <div class="dia">9</div>
+                        <div class="dia evento">10</div>
+                        <div class="dia">11</div>
+                        
+                        <div class="dia">12</div>
+                        <div class="dia">13</div>
+                        <div class="dia">14</div>
+                        <div class="dia hoje evento">15</div>
+                        <div class="dia">16</div>
+                        <div class="dia">17</div>
+                        <div class="dia evento">18</div>
+                        
+                        <div class="dia">19</div>
+                        <div class="dia">20</div>
+                        <div class="dia">21</div>
+                        <div class="dia">22</div>
+                        <div class="dia">23</div>
+                        <div class="dia">24</div>
+                        <div class="dia evento">25</div>
+                        
+                        <div class="dia">26</div>
+                        <div class="dia">27</div>
+                        <div class="dia evento">28</div>
+                        <div class="dia">29</div>
+                        <div class="dia">30</div>
+                        <div class="dia">31</div>
+                        <div class="dia"></div>
+                    </div>
+                </div>
+
+                <div class="eventos-sidebar">
+                    <h3>Próximos Eventos</h3>
+
+                    <div class="evento-item">
+                        <h4>Início do 4º Bimestre</h4>
+                        <p>3 de Outubro, 2025</p>
+                    </div>
+
+                    <div class="evento-item prova">
+                        <h4>Prova de Matemática - 3º Ano</h4>
+                        <p>10 de Outubro, 2025</p>
+                    </div>
+
+                    <div class="evento-item">
+                        <h4>Conselho de Classe</h4>
+                        <p>15 de Outubro, 2025</p>
+                    </div>
+
+                    <div class="evento-item reuniao">
+                        <h4>Reunião de Pais</h4>
+                        <p>18 de Outubro, 2025</p>
+                    </div>
+
+                    <div class="evento-item prova">
+                        <h4>Prova de Português - 2º Ano</h4>
+                        <p>25 de Outubro, 2025</p>
+                    </div>
+
+                    <div class="evento-item feriado">
+                        <h4>Dia do Professor</h4>
+                        <p>28 de Outubro, 2025</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="sistema.js"></script>
+</body>
+</html>

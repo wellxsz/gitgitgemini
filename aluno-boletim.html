@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boletim Escolar - Aluno</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inria+Sans:wght@400;700&family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-circle">PA</div>
+                <span>Colégio Paulo de Alcantara</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard_aluno.html" class="nav-item"><i class="ph-bold ph-house"></i> Visão Geral</a>
+                <a href="aluno-boletim.html" class="nav-item active"><i class="ph-bold ph-file-text"></i> Boletim Escolar</a>
+                <a href="aluno-horarios.html" class="nav-item"><i class="ph-bold ph-clock"></i> Horários</a>
+                <a href="calendario.html" class="nav-item"><i class="ph-bold ph-calendar"></i> Calendário</a>
+                <a href="aluno-comunicados.html" class="nav-item"><i class="ph-bold ph-megaphone"></i> Comunicados</a>
+                <a href="configuracoes.html" class="nav-item"><i class="ph-bold ph-gear"></i> Configuração</a>
+                <a href="login.html" class="nav-item logout"><i class="ph-bold ph-sign-out"></i> Logout</a>
+            </nav>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <header class="main-header">
+                <div class="welcome-message">
+                    <h1>Boletim Escolar</h1>
+                    <p class="subtitle">Consulte suas notas e desempenho acadêmico</p>
+                </div>
+                <div class="user-profile">
+                    <i class="ph ph-bell"></i>
+                    <div class="user-info">
+                        <strong>Pedro Moreira</strong>
+                        <span>pedromoreira17@aluno.edu.br</span>
+                    </div>
+                    <div class="user-avatar">PM</div>
+                </div>
+            </header>
+
+            <div class="page-content">
+                <!-- Filtros -->
+                <div class="filters-bar">
+                    <div class="filter-group">
+                        <label for="periodo">Período:</label>
+                        <select id="periodo" class="filter-select">
+                            <option>1º Bimestre</option>
+                            <option selected>2º Bimestre</option>
+                            <option>3º Bimestre</option>
+                            <option>4º Bimestre</option>
+                            <option>Ano Completo</option>
+                        </select>
+                    </div>
+                    <button class="btn-primary" onclick="imprimirBoletim()">
+                        <i class="ph ph-printer"></i> Imprimir Boletim
+                    </button>
+                </div>
+
+                <!-- Cards de Resumo -->
+                <div class="summary-cards">
+                    <div class="summary-card">
+                        <i class="ph ph-chart-line-up"></i>
+                        <div>
+                            <span class="label">Média Geral</span>
+                            <span class="value">7.4</span>
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <i class="ph ph-check-circle"></i>
+                        <div>
+                            <span class="label">Aprovado em</span>
+                            <span class="value">6/8</span>
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <i class="ph ph-warning"></i>
+                        <div>
+                            <span class="label">Recuperação</span>
+                            <span class="value">2</span>
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <i class="ph ph-calendar-check"></i>
+                        <div>
+                            <span class="label">Frequência</span>
+                            <span class="value">85%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabela de Notas -->
+                <div class="widget">
+                    <h2>Notas por Disciplina</h2>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Disciplina</th>
+                                    <th>Professor</th>
+                                    <th>Nota 1</th>
+                                    <th>Nota 2</th>
+                                    <th>Média</th>
+                                    <th>Faltas</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Matemática</strong></td>
+                                    <td>Prof. Carlos Silva</td>
+                                    <td>8.5</td>
+                                    <td>9.5</td>
+                                    <td><strong>9.0</strong></td>
+                                    <td>2</td>
+                                    <td><span class="status aprovado">Aprovado</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Português</strong></td>
+                                    <td>Profa. Maria Santos</td>
+                                    <td>7.0</td>
+                                    <td>8.0</td>
+                                    <td><strong>7.5</strong></td>
+                                    <td>1</td>
+                                    <td><span class="status aprovado">Aprovado</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Biologia</strong></td>
+                                    <td>Prof. João Pedro</td>
+                                    <td>6.5</td>
+                                    <td>7.5</td>
+                                    <td><strong>7.0</strong></td>
+                                    <td>3</td>
+                                    <td><span class="status aprovado">Aprovado</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Química</strong></td>
+                                    <td>Profa. Ana Costa</td>
+                                    <td>4.0</td>
+                                    <td>6.0</td>
+                                    <td><strong>5.0</strong></td>
+                                    <td>5</td>
+                                    <td><span class="status recuperacao">Recuperação</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Física</strong></td>
+                                    <td>Prof. Roberto Lima</td>
+                                    <td>5.5</td>
+                                    <td>6.5</td>
+                                    <td><strong>6.0</strong></td>
+                                    <td>4</td>
+                                    <td><span class="status recuperacao">Recuperação</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>História</strong></td>
+                                    <td>Prof. Fernando Alves</td>
+                                    <td>8.0</td>
+                                    <td>9.0</td>
+                                    <td><strong>8.5</strong></td>
+                                    <td>1</td>
+                                    <td><span class="status aprovado">Aprovado</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Geografia</strong></td>
+                                    <td>Profa. Paula Mendes</td>
+                                    <td>7.5</td>
+                                    <td>8.5</td>
+                                    <td><strong>8.0</strong></td>
+                                    <td>2</td>
+                                    <td><span class="status aprovado">Aprovado</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Inglês</strong></td>
+                                    <td>Prof. Michael Brown</td>
+                                    <td>9.0</td>
+                                    <td>9.5</td>
+                                    <td><strong>9.3</strong></td>
+                                    <td>0</td>
+                                    <td><span class="status aprovado">Aprovado</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Gráfico de Desempenho -->
+                <div class="widget">
+                    <h2>Evolução das Notas</h2>
+                    <div class="chart-container">
+                        <canvas id="graficoDesempenho"></canvas>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="sistema.js"></script>
+    <script>
+        function imprimirBoletim() {
+            window.print();
+        }
+
+        // Gráfico de Evolução
+        const ctx = document.getElementById('graficoDesempenho');
+        if (ctx) {
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['1º Bim', '2º Bim', '3º Bim', '4º Bim'],
+                    datasets: [{
+                        label: 'Matemática',
+                        data: [8.0, 9.0, 8.5, null],
+                        borderColor: '#0066FF',
+                        tension: 0.4
+                    }, {
+                        label: 'Português',
+                        data: [7.0, 7.5, 7.8, null],
+                        borderColor: '#00CC66',
+                        tension: 0.4
+                    }, {
+                        label: 'Química',
+                        data: [6.0, 5.0, 5.5, null],
+                        borderColor: '#FF6B6B',
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 10
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatórios - Coordenação</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-circle">PA</div>
+                <span>Colégio Paulo de Alcantara</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard-coordenacao.html" class="nav-item"><i class="ph-bold ph-house"></i> <span>Dashboard</span></a>
+                <a href="coordenacao-alunos.html" class="nav-item"><i class="ph-bold ph-student"></i> <span>Alunos</span></a>
+                <a href="coordenacao-professores.html" class="nav-item"><i class="ph-bold ph-chalkboard-teacher"></i> <span>Professores</span></a>
+                <a href="coordenacao-turmas.html" class="nav-item"><i class="ph-bold ph-book-open"></i> <span>Turmas</span></a>
+                <a href="coordenacao-validacao.html" class="nav-item"><i class="ph-bold ph-check-square"></i> <span>Validação</span></a>
+                <a href="coordenacao-relatorios.html" class="nav-item active"><i class="ph-bold ph-chart-line-up"></i> <span>Relatórios</span></a>
+                <a href="coordenacao-calendario.html" class="nav-item"><i class="ph-bold ph-calendar"></i> <span>Calendário</span></a>
+                <a href="coordenacao-comunicados.html" class="nav-item"><i class="ph-bold ph-chat-dots"></i> <span>Comunicados</span></a>
+                <a href="configuracoes.html" class="nav-item"><i class="ph-bold ph-gear"></i> <span>Configurações</span></a>
+                <a href="login.html" class="nav-item logout"><i class="ph-bold ph-sign-out"></i> <span>Logout</span></a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="main-header">
+                <div class="welcome-message">
+                    <h1>Relatórios Pedagógicos</h1>
+                    <p class="subtitle">Análises e indicadores educacionais</p>
+                </div>
+                <div class="user-profile">
+                    <i class="ph ph-bell"></i>
+                    <div class="user-info">
+                        <strong>Marina Rodrigues</strong>
+                        <span>marinarodrigues11@coor.edu.br</span>
+                    </div>
+                    <div class="user-avatar">MR</div>
+                </div>
+            </header>
+
+            <div class="page-content">
+                <div class="filters-bar">
+                    <div class="filter-group">
+                        <select class="filter-select">
+                            <option>Período: 2025</option>
+                            <option>1º Bimestre 2025</option>
+                            <option>2º Bimestre 2025</option>
+                            <option>3º Bimestre 2025</option>
+                            <option>4º Bimestre 2025</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <select class="filter-select">
+                            <option>Todas as Turmas</option>
+                            <option>Ensino Fundamental I</option>
+                            <option>Ensino Fundamental II</option>
+                            <option>Ensino Médio</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="reports-grid">
+                    <div class="report-card" onclick="gerarRelatorio('desempenho')">
+                        <div class="report-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            <i class="ph-bold ph-chart-line-up"></i>
+                        </div>
+                        <h3>Desempenho Acadêmico</h3>
+                        <p>Análise de notas e médias por turma e disciplina</p>
+                        <button class="btn-generate">
+                            <i class="ph ph-file-pdf"></i> Gerar PDF
+                        </button>
+                    </div>
+
+                    <div class="report-card" onclick="gerarRelatorio('frequencia')">
+                        <div class="report-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                            <i class="ph-bold ph-calendar-check"></i>
+                        </div>
+                        <h3>Relatório de Frequência</h3>
+                        <p>Taxa de presença e faltas por turma</p>
+                        <button class="btn-generate">
+                            <i class="ph ph-file-pdf"></i> Gerar PDF
+                        </button>
+                    </div>
+
+                    <div class="report-card" onclick="gerarRelatorio('reprovacao')">
+                        <div class="report-icon" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                            <i class="ph-bold ph-warning-circle"></i>
+                        </div>
+                        <h3>Taxa de Reprovação</h3>
+                        <p>Alunos em risco e recuperação</p>
+                        <button class="btn-generate">
+                            <i class="ph ph-file-pdf"></i> Gerar PDF
+                        </button>
+                    </div>
+
+                    <div class="report-card" onclick="gerarRelatorio('professores')">
+                        <div class="report-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                            <i class="ph-bold ph-chalkboard-teacher"></i>
+                        </div>
+                        <h3>Desempenho Docente</h3>
+                        <p>Avaliação e cumprimento de diários</p>
+                        <button class="btn-generate">
+                            <i class="ph ph-file-pdf"></i> Gerar PDF
+                        </button>
+                    </div>
+
+                    <div class="report-card" onclick="gerarRelatorio('comparativo')">
+                        <div class="report-icon" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                            <i class="ph-bold ph-chart-bar"></i>
+                        </div>
+                        <h3>Comparativo de Turmas</h3>
+                        <p>Análise comparativa entre turmas</p>
+                        <button class="btn-generate">
+                            <i class="ph ph-file-pdf"></i> Gerar PDF
+                        </button>
+                    </div>
+
+                    <div class="report-card" onclick="gerarRelatorio('geral')">
+                        <div class="report-icon" style="background: linear-gradient(135deg, #fa8bff 0%, #2bd2ff 100%);">
+                            <i class="ph-bold ph-files"></i>
+                        </div>
+                        <h3>Relatório Geral</h3>
+                        <p>Consolidado completo do período</p>
+                        <button class="btn-generate">
+                            <i class="ph ph-file-pdf"></i> Gerar PDF
+                        </button>
+                    </div>
+                </div>
+
+                <div class="widget">
+                    <h2><i class="ph ph-clock-clockwise"></i> Relatórios Gerados Recentemente</h2>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Relatório</th>
+                                    <th>Tipo</th>
+                                    <th>Período</th>
+                                    <th>Data Geração</th>
+                                    <th>Gerado por</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Desempenho Acadêmico</strong></td>
+                                    <td>PDF</td>
+                                    <td>2º Bimestre 2025</td>
+                                    <td>17/11/2025 14:30</td>
+                                    <td>Marina Rodrigues</td>
+                                    <td>
+                                        <button class="btn-primary btn-sm">
+                                            <i class="ph ph-download"></i>
+                                        </button>
+                                        <button class="btn-secondary btn-sm">
+                                            <i class="ph ph-eye"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Relatório de Frequência</strong></td>
+                                    <td>PDF</td>
+                                    <td>2º Bimestre 2025</td>
+                                    <td>16/11/2025 10:15</td>
+                                    <td>Marina Rodrigues</td>
+                                    <td>
+                                        <button class="btn-primary btn-sm">
+                                            <i class="ph ph-download"></i>
+                                        </button>
+                                        <button class="btn-secondary btn-sm">
+                                            <i class="ph ph-eye"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="sistema.js"></script>
+    <script>
+        function gerarRelatorio(tipo) {
+            alert(`Gerando relatório de ${tipo}...`);
+            setTimeout(() => {
+                alert('Relatório gerado com sucesso! Baixando...');
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
